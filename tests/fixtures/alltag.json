@@ -1,0 +1,31 @@
+{
+ "wake_at": "2026-12-17T05:30:00Z",
+ "depart_at": "2026-12-17T06:30:00Z",
+ "station": {
+  "id": "10513",
+  "name": "KOELN/BONN",
+  "lat": 50.8667,
+  "lon": 7.15,
+  "elevation_m": 92.0,
+  "distance_km": 14.2
+ },
+ "streu": {
+  "state": "streuen",
+  "title": "Streuen",
+  "text": "Glätte möglich ab 5 Uhr, vor dem Losgehen streuen.",
+  "reason": "glaette",
+  "starts_at": "2026-12-17T04:00:00Z",
+  "window_start": "2026-12-17T05:30:00Z",
+  "window_end": "2026-12-17T07:30:00Z"
+ },
+ "scheibe": {
+  "state": "reif",
+  "title": "Scheibe kratzen",
+  "text": "Reif auf der Scheibe, 5 Minuten mehr einplanen.",
+  "extra_min": 5,
+  "depart_at": "2026-12-17T06:30:00Z",
+  "temp_5cm_c": -1.5,
+  "dew_spread_k": 1.2
+ },
+ "attribution": "Alltagshilfe: Einschätzung aus DWD MOSMIX (Temperatur in 5 cm, Taupunkt, Niederschlag), keine amtliche Warnung. Quelle: Deutscher Wetterdienst"
+}

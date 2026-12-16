@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MyggeWetter-Ort hinzufügen",
+        "description": "Such einen Ort in Deutschland nach Namen oder lass die Suche leer und wähl den Punkt auf der Karte (Standard: dein Home-Assistant-Zuhause). Vorhersage und Radar kommen vom Deutschen Wetterdienst.",
+        "data": {
+          "name": "Name",
+          "search": "Ort suchen",
+          "location": "Standort",
+          "base_url": "API-Adresse"
+        },
+        "data_description": {
+          "name": "Optional. Sonst Ortsname bzw. Name deines Zuhauses.",
+          "search": "Z. B. Köln oder Bad Tölz. Leer lassen, um die Karte zu nutzen.",
+          "base_url": "Nur für einen eigenen MyggeWetter-Server."
+        }
+      },
+      "place": {
+        "title": "Ort auswählen",
+        "data": {
+          "place": "Ort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die MyggeWetter-API ist nicht erreichbar.",
+      "out_of_area": "Für diesen Ort gibt es keine Vorhersage. MyggeWetter deckt Deutschland und Umgebung ab.",
+      "no_places": "Kein Ort gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieser Ort ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alltagshilfe",
+        "description": "Aufsteh- und Abfahrtszeit für Streu-Wecker und Scheibe kratzen (braucht MyggeWetter-API v15).",
+        "data": {
+          "wake": "Aufstehen",
+          "depart": "Abfahrt"
+        }
+      }
+    },
+    "error": {
+      "time_step": "Bitte eine Uhrzeit in 5-Minuten-Schritten, z. B. 06:30."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precip_outlook": { "name": "Niederschlag-Ausblick" },
+      "rain_starts_in": { "name": "Regen beginnt in" },
+      "rain_ends_in": { "name": "Regen endet in" },
+      "radar_precip_intensity": { "name": "Radar-Niederschlag" },
+      "mygge_meldet": { "name": "Mygge meldet" },
+      "notice_count": { "name": "Hinweise" },
+      "streu": {
+        "name": "Streu-Wecker",
+        "state": {
+          "streuen": "Streuen",
+          "nicht_noetig": "Nicht nötig",
+          "unklar": "Unklar"
+        }
+      },
+      "scheibe": {
+        "name": "Scheibe kratzen",
+        "state": {
+          "eis": "Eis",
+          "schnee": "Schnee",
+          "reif": "Reif",
+          "trocken": "Trocken",
+          "frei": "Frei",
+          "unklar": "Unklar"
+        }
+      }
+    },
+    "binary_sensor": {
+      "raining": { "name": "Regnet (Radar)" },
+      "dwd_warning": { "name": "DWD-Warnung" }
+    }
+  }
+}

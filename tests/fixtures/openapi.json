@@ -1,0 +1,5445 @@
+{
+  "components": {
+    "schemas": {
+      "AccuracyDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "precip_fc_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Fc Mm"
+          },
+          "precip_obs_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Obs Mm"
+          },
+          "rain_hit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rain Hit"
+          },
+          "temp_hit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Hit"
+          },
+          "tmax_fc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmax Fc"
+          },
+          "tmax_obs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmax Obs"
+          },
+          "tmin_fc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmin Fc"
+          },
+          "tmin_obs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmin Obs"
+          }
+        },
+        "required": [
+          "date",
+          "tmax_fc",
+          "tmax_obs",
+          "tmin_fc",
+          "tmin_obs",
+          "precip_fc_mm",
+          "precip_obs_mm",
+          "temp_hit",
+          "rain_hit"
+        ],
+        "title": "AccuracyDay",
+        "type": "object"
+      },
+      "AccuracyResponse": {
+        "description": "How often the forecast from the evening before was right at this station.",
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "days": {
+            "description": "Judged days, newest first (max. 14)",
+            "items": {
+              "$ref": "#/components/schemas/AccuracyDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/FeedbackCounts",
+            "description": "'Stimmt nicht' presses in the window. Shown beside the measured rates, not mixed into them."
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "min_days": {
+            "description": "Rates are null until this many days are judged",
+            "title": "Min Days",
+            "type": "integer"
+          },
+          "rain": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "station_id": {
+            "title": "Station Id",
+            "type": "string"
+          },
+          "temp_mae_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mean absolute hourly error over the window",
+            "title": "Temp Mae C"
+          },
+          "temperature": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "window_days": {
+            "title": "Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "station_id",
+          "window_days",
+          "min_days",
+          "temperature",
+          "rain",
+          "temp_mae_c",
+          "feedback",
+          "days",
+          "method",
+          "attribution"
+        ],
+        "title": "AccuracyResponse",
+        "type": "object"
+      },
+      "AlltagResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "depart_at": {
+            "format": "date-time",
+            "title": "Depart At",
+            "type": "string"
+          },
+          "scheibe": {
+            "$ref": "#/components/schemas/AlltagScheibe"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          },
+          "streu": {
+            "$ref": "#/components/schemas/AlltagStreu"
+          },
+          "wake_at": {
+            "format": "date-time",
+            "title": "Wake At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station",
+          "wake_at",
+          "depart_at",
+          "streu",
+          "scheibe",
+          "attribution"
+        ],
+        "title": "AlltagResponse",
+        "type": "object"
+      },
+      "AlltagScheibe": {
+        "description": "Scheibe kratzen: what is on a car parked outside, at departure.",
+        "properties": {
+          "depart_at": {
+            "format": "date-time",
+            "title": "Depart At",
+            "type": "string"
+          },
+          "dew_spread_k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "T2m minus dew point at departure",
+            "title": "Dew Spread K"
+          },
+          "extra_min": {
+            "description": "Extra minutes to plan for the windscreen",
+            "title": "Extra Min",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "eis",
+              "schnee",
+              "reif",
+              "trocken",
+              "frei",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "temp_5cm_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MOSMIX T5cm at departure",
+            "title": "Temp 5Cm C"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text",
+          "extra_min",
+          "depart_at"
+        ],
+        "title": "AlltagScheibe",
+        "type": "object"
+      },
+      "AlltagStreu": {
+        "description": "Streu-Wecker: does the way out need grit between waking and leaving?",
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "eisregen",
+                  "glaette",
+                  "schnee"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "starts_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts At"
+          },
+          "state": {
+            "enum": [
+              "streuen",
+              "nicht_noetig",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "description": "German sentence, e.g. 'Glätte möglich ab 5 Uhr, ...'",
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "window_end": {
+            "description": "One hour after departure",
+            "format": "date-time",
+            "title": "Window End",
+            "type": "string"
+          },
+          "window_start": {
+            "description": "Wake time",
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text",
+          "window_start",
+          "window_end"
+        ],
+        "title": "AlltagStreu",
+        "type": "object"
+      },
+      "AskCatalogResponse": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/AskGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "note": {
+            "description": "Shown under the questions",
+            "title": "Note",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AskQuestion"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "groups",
+          "questions",
+          "note"
+        ],
+        "title": "AskCatalogResponse",
+        "type": "object"
+      },
+      "AskGroup": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "AskGroup",
+        "type": "object"
+      },
+      "AskQuestion": {
+        "properties": {
+          "group": {
+            "description": "Id of the group the question is listed under",
+            "title": "Group",
+            "type": "string"
+          },
+          "id": {
+            "description": "Stable id, e.g. 'schirm'",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "The question as the button shows it",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "group",
+          "label"
+        ],
+        "title": "AskQuestion",
+        "type": "object"
+      },
+      "AskResponse": {
+        "description": "Mygge's answer: fixed text blocks filled from the forecast data, no AI.",
+        "properties": {
+          "attribution": {
+            "description": "Small line under the answer",
+            "title": "Attribution",
+            "type": "string"
+          },
+          "question": {
+            "$ref": "#/components/schemas/AskQuestion"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Station"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "description": "no_data: a source did not answer; out_of_area: no DWD forecast here",
+            "enum": [
+              "ok",
+              "no_data",
+              "out_of_area"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "description": "German answer, at most a few short sentences",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "text",
+          "status",
+          "attribution"
+        ],
+        "title": "AskResponse",
+        "type": "object"
+      },
+      "CurrentRequest": {
+        "properties": {
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceIn"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Places",
+            "type": "array"
+          }
+        },
+        "required": [
+          "places"
+        ],
+        "title": "CurrentRequest",
+        "type": "object"
+      },
+      "CurrentResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceCurrent"
+            },
+            "title": "Places",
+            "type": "array"
+          },
+          "runs": {
+            "$ref": "#/components/schemas/Runs"
+          }
+        },
+        "required": [
+          "places",
+          "runs",
+          "attribution"
+        ],
+        "title": "CurrentResponse",
+        "type": "object"
+      },
+      "Day": {
+        "properties": {
+          "cloud_mean_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloud Mean Pct"
+          },
+          "condition": {
+            "enum": [
+              "clear",
+              "partly_cloudy",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "showers",
+              "rain",
+              "snow_showers",
+              "sleet",
+              "snow",
+              "heavy_rain",
+              "freezing_rain",
+              "hail",
+              "thunderstorm"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "elements_day": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "6/12/24 h MOSMIX_L elements for the day window; keys = day_element_info",
+            "title": "Elements Day",
+            "type": "object"
+          },
+          "elements_day_window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayWindow"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MOSMIX day window: 06 UTC this day to 06 UTC the next"
+          },
+          "evaporation_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PEvap, potential",
+            "title": "Evaporation Mm"
+          },
+          "gust_max_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gust Max Kmh"
+          },
+          "gust_prob_102kmh_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "FXh55",
+            "title": "Gust Prob 102Kmh Pct"
+          },
+          "gust_prob_46kmh_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "FXh25, max of the 12 h windows",
+            "title": "Gust Prob 46Kmh Pct"
+          },
+          "gust_prob_74kmh_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "FXh40",
+            "title": "Gust Prob 74Kmh Pct"
+          },
+          "hours_covered": {
+            "title": "Hours Covered",
+            "type": "integer"
+          },
+          "partial": {
+            "description": "Fewer than 23 forecast hours fall on this day",
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "precip_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Mm"
+          },
+          "precip_prob_24h_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rd02: > 0.2 mm in the window",
+            "title": "Precip Prob 24H Pct"
+          },
+          "precip_prob_max_hour_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Highest hourly R101 of the day. NOT a daily probability.",
+            "title": "Precip Prob Max Hour Pct"
+          },
+          "rel_humidity_mean_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Humidity Mean Pct"
+          },
+          "sunshine_h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunshine H"
+          },
+          "temp_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Max C"
+          },
+          "temp_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Min C"
+          },
+          "thunder_prob_24h_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "wwTd",
+            "title": "Thunder Prob 24H Pct"
+          },
+          "weather_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather Code"
+          },
+          "wind_max_kmh": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Max Kmh"
+          }
+        },
+        "required": [
+          "date",
+          "temp_min_c",
+          "temp_max_c",
+          "precip_mm",
+          "precip_prob_max_hour_pct",
+          "weather_code",
+          "condition",
+          "sunshine_h",
+          "gust_max_kmh",
+          "hours_covered",
+          "partial"
+        ],
+        "title": "Day",
+        "type": "object"
+      },
+      "DayWindow": {
+        "properties": {
+          "end": {
+            "format": "date-time",
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "format": "date-time",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "DayWindow",
+        "type": "object"
+      },
+      "DiskStatus": {
+        "properties": {
+          "free_gb": {
+            "title": "Free Gb",
+            "type": "number"
+          },
+          "free_pct": {
+            "title": "Free Pct",
+            "type": "number"
+          },
+          "low": {
+            "description": "Less than the warning threshold (20 %) free",
+            "title": "Low",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Mount inside the API pod, e.g. /host/var",
+            "title": "Path",
+            "type": "string"
+          },
+          "total_gb": {
+            "title": "Total Gb",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path",
+          "total_gb",
+          "free_gb",
+          "free_pct",
+          "low"
+        ],
+        "title": "DiskStatus",
+        "type": "object"
+      },
+      "ElementInfo": {
+        "properties": {
+          "code": {
+            "description": "DWD MOSMIX element code",
+            "title": "Code",
+            "type": "string"
+          },
+          "decimals": {
+            "title": "Decimals",
+            "type": "integer"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "period_h": {
+            "description": "Window the value covers (last N h); 0 = instant",
+            "title": "Period H",
+            "type": "integer"
+          },
+          "unit": {
+            "description": "Display unit; values are already converted",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "unit",
+          "group",
+          "decimals",
+          "period_h"
+        ],
+        "title": "ElementInfo",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "description": "Error body with a stable code (see app.errors).",
+        "properties": {
+          "code": {
+            "enum": [
+              "out_of_area",
+              "station_unknown"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "code"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FeedbackCounts": {
+        "properties": {
+          "by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Kind",
+            "type": "object"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "by_kind"
+        ],
+        "title": "FeedbackCounts",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "properties": {
+          "forecast_precip_mm": {
+            "anyOf": [
+              {
+                "maximum": 300.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Precip Mm"
+          },
+          "forecast_temperature_c": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": -60.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Temperature C"
+          },
+          "kind": {
+            "enum": [
+              "warmer",
+              "colder",
+              "wetter",
+              "drier",
+              "windier",
+              "calmer",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "station": {
+            "maxLength": 8,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9_]+$",
+            "title": "Station",
+            "type": "string"
+          },
+          "time": {
+            "description": "The forecast hour this is about (UTC)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station",
+          "time",
+          "kind"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackOut": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "message"
+        ],
+        "title": "FeedbackOut",
+        "type": "object"
+      },
+      "ForecastResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "day_element_info": {
+            "items": {
+              "$ref": "#/components/schemas/ElementInfo"
+            },
+            "title": "Day Element Info",
+            "type": "array"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/Day"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "element_info": {
+            "items": {
+              "$ref": "#/components/schemas/ElementInfo"
+            },
+            "title": "Element Info",
+            "type": "array"
+          },
+          "elements": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "description": "MOSMIX_L elements per hour, arrays parallel to `hours`; order and labels in `element_info`",
+            "title": "Elements",
+            "type": "object"
+          },
+          "hours": {
+            "items": {
+              "$ref": "#/components/schemas/Hour"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "hours_source": {
+            "enum": [
+              "MOSMIX_S",
+              "MOSMIX_L"
+            ],
+            "title": "Hours Source",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "now": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Now"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nowcast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Nowcast"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Radar nowcast at the requested point"
+          },
+          "precip_outlook": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrecipOutlook"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Precipitation sentence: radar first 2 h, then MOSMIX hours"
+          },
+          "runs": {
+            "$ref": "#/components/schemas/Runs"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          },
+          "station_mode": {
+            "default": "auto",
+            "description": "auto = nearest station; fixed = the `station` the caller asked for",
+            "enum": [
+              "auto",
+              "fixed"
+            ],
+            "title": "Station Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station",
+          "runs",
+          "hours_source",
+          "now",
+          "hours",
+          "days",
+          "attribution"
+        ],
+        "title": "ForecastResponse",
+        "type": "object"
+      },
+      "FramesResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "bounds": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Bounds",
+            "type": "object"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineFrame"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "rain_box": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RainBox"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "bounds",
+          "frames",
+          "attribution"
+        ],
+        "title": "FramesResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "database": {
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Database",
+            "type": "string"
+          },
+          "disk": {
+            "description": "Host filesystems the archive grows on",
+            "items": {
+              "$ref": "#/components/schemas/DiskStatus"
+            },
+            "title": "Disk",
+            "type": "array"
+          },
+          "disk_warning": {
+            "default": false,
+            "title": "Disk Warning",
+            "type": "boolean"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Hour": {
+        "properties": {
+          "cloud_high_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nh, above 7 km",
+            "title": "Cloud High Pct"
+          },
+          "cloud_low_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nl, below 2 km",
+            "title": "Cloud Low Pct"
+          },
+          "cloud_mid_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nm, 2-7 km",
+            "title": "Cloud Mid Pct"
+          },
+          "cloud_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloud Pct"
+          },
+          "condition": {
+            "enum": [
+              "clear",
+              "partly_cloudy",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "showers",
+              "rain",
+              "snow_showers",
+              "sleet",
+              "snow",
+              "heavy_rain",
+              "freezing_rain",
+              "hail",
+              "thunderstorm"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "dew_point_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dew Point C"
+          },
+          "feels_like_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Wind chill / heat index / T",
+            "title": "Feels Like C"
+          },
+          "fog_prob_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "wwM",
+            "title": "Fog Prob Pct"
+          },
+          "gust_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gust Kmh"
+          },
+          "is_day": {
+            "title": "Is Day",
+            "type": "boolean"
+          },
+          "precip_duration_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DRR1",
+            "title": "Precip Duration Min"
+          },
+          "precip_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Mm"
+          },
+          "precip_prob_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "P(precip > 0.1 mm in this hour), R101. From MOSMIX_L for the same hour: MOSMIX_S has no hourly probability",
+            "title": "Precip Prob Pct"
+          },
+          "precip_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rain",
+                  "drizzle",
+                  "snow",
+                  "sleet",
+                  "freezing_rain",
+                  "hail"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "From ww; null when dry",
+            "title": "Precip Type"
+          },
+          "pressure_hpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pressure Hpa"
+          },
+          "pressure_tendency_hpa_3h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PPPP minus 3 h earlier",
+            "title": "Pressure Tendency Hpa 3H"
+          },
+          "radiation_kj_m2": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rad1h",
+            "title": "Radiation Kj M2"
+          },
+          "rel_humidity_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "From TTT and Td (Magnus)",
+            "title": "Rel Humidity Pct"
+          },
+          "sunshine_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sunshine Min"
+          },
+          "temp_5cm_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "T5cm",
+            "title": "Temp 5Cm C"
+          },
+          "temp_error_k": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "E_TTT, MOSMIX's expected error",
+            "title": "Temp Error K"
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "thunder_prob_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "wwT",
+            "title": "Thunder Prob Pct"
+          },
+          "time": {
+            "description": "End of the hour; sums/maxima cover the hour before",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "visibility_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility M"
+          },
+          "weather_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather Code"
+          },
+          "wind_dir_deg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Dir Deg"
+          },
+          "wind_error_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "E_FF, MOSMIX's expected error",
+            "title": "Wind Error Kmh"
+          },
+          "wind_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Kmh"
+          }
+        },
+        "required": [
+          "time",
+          "temperature_c",
+          "dew_point_c",
+          "precip_mm",
+          "precip_prob_pct",
+          "weather_code",
+          "condition",
+          "wind_kmh",
+          "gust_kmh",
+          "wind_dir_deg",
+          "cloud_pct",
+          "sunshine_min",
+          "pressure_hpa",
+          "is_day"
+        ],
+        "title": "Hour",
+        "type": "object"
+      },
+      "IntensityEntry": {
+        "properties": {
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "min_mm_h": {
+            "title": "Min Mm H",
+            "type": "number"
+          }
+        },
+        "required": [
+          "min_mm_h",
+          "label",
+          "color"
+        ],
+        "title": "IntensityEntry",
+        "type": "object"
+      },
+      "LegendResponse": {
+        "properties": {
+          "intensity": {
+            "items": {
+              "$ref": "#/components/schemas/IntensityEntry"
+            },
+            "title": "Intensity",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "types": {
+            "items": {
+              "$ref": "#/components/schemas/TypeEntry"
+            },
+            "title": "Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "intensity",
+          "types"
+        ],
+        "title": "LegendResponse",
+        "type": "object"
+      },
+      "MixDay": {
+        "properties": {
+          "agreement": {
+            "anyOf": [
+              {
+                "enum": [
+                  "einig",
+                  "mittel",
+                  "uneinig"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Worst hourly class of the day; null if no hour is calibrated",
+            "title": "Agreement"
+          },
+          "condition": {
+            "enum": [
+              "clear",
+              "partly_cloudy",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "showers",
+              "rain",
+              "snow_showers",
+              "sleet",
+              "snow",
+              "heavy_rain",
+              "freezing_rain",
+              "hail",
+              "thunderstorm"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "hours_covered": {
+            "title": "Hours Covered",
+            "type": "integer"
+          },
+          "precip_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Mm"
+          },
+          "temp_max_c": {
+            "title": "Temp Max C",
+            "type": "number"
+          },
+          "temp_min_c": {
+            "title": "Temp Min C",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "temp_min_c",
+          "temp_max_c",
+          "precip_mm",
+          "condition",
+          "agreement",
+          "hours_covered"
+        ],
+        "title": "MixDay",
+        "type": "object"
+      },
+      "MixMethod": {
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "calibrated_until_hours": {
+            "description": "Agreement and band are measured up to here; beyond, an estimate",
+            "title": "Calibrated Until Hours",
+            "type": "integer"
+          },
+          "height_correction_k": {
+            "description": "Added to MOSMIX: station height to the place's height (lapse rate)",
+            "title": "Height Correction K",
+            "type": "number"
+          },
+          "place_elevation_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Height of the place (Open-Meteo terrain model); null = unknown, no correction",
+            "title": "Place Elevation M"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "calibrated_until_hours",
+          "height_correction_k",
+          "place_elevation_m",
+          "basis"
+        ],
+        "title": "MixMethod",
+        "type": "object"
+      },
+      "MixResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/MixDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "fetched_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fetched At"
+          },
+          "hours": {
+            "description": "Hour ends (UTC) from the hour containing now",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MixMethod"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/MixSeries"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelInfo"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Station"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MOSMIX station in the mix"
+          },
+          "weights": {
+            "additionalProperties": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "description": "Per model id: its weight in the hour (sums to 1); null = not in the mix",
+            "title": "Weights",
+            "type": "object"
+          }
+        },
+        "required": [
+          "station",
+          "models",
+          "hours",
+          "mix",
+          "weights",
+          "days",
+          "method",
+          "fetched_at",
+          "attribution"
+        ],
+        "title": "MixResponse",
+        "type": "object"
+      },
+      "MixSeries": {
+        "description": "Arrays as long as `hours`; null where no model has a value.",
+        "properties": {
+          "agreement": {
+            "description": "Models einig / mittel / uneinig; null beyond the measured lead time (calibrated_until_hours) or with fewer than two of the four models",
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "einig",
+                    "mittel",
+                    "uneinig"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Agreement",
+            "type": "array"
+          },
+          "condition": {
+            "description": "Condition of the model with the highest weight in the hour",
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "clear",
+                    "partly_cloudy",
+                    "cloudy",
+                    "fog",
+                    "drizzle",
+                    "showers",
+                    "rain",
+                    "snow_showers",
+                    "sleet",
+                    "snow",
+                    "heavy_rain",
+                    "freezing_rain",
+                    "hail",
+                    "thunderstorm"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Condition",
+            "type": "array"
+          },
+          "models": {
+            "description": "Number of models in the mix",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "precip_mm": {
+            "description": "Weighted mix of the hourly amounts",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Precip Mm",
+            "type": "array"
+          },
+          "rain_share": {
+            "description": "Share of the models with at least 0.1 mm in the hour (0..1)",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Rain Share",
+            "type": "array"
+          },
+          "spread_k": {
+            "description": "Standard deviation of ICON-D2, ICON-EU, ECMWF IFS and GFS (K)",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Spread K",
+            "type": "array"
+          },
+          "temp_high_c": {
+            "description": "Upper end of the 10-90 % band",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Temp High C",
+            "type": "array"
+          },
+          "temp_low_c": {
+            "description": "Lower end of the 10-90 % band",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Temp Low C",
+            "type": "array"
+          },
+          "temperature_c": {
+            "description": "Weighted mix of all models, °C",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Temperature C",
+            "type": "array"
+          }
+        },
+        "required": [
+          "temperature_c",
+          "temp_low_c",
+          "temp_high_c",
+          "spread_k",
+          "agreement",
+          "precip_mm",
+          "rain_share",
+          "condition",
+          "models"
+        ],
+        "title": "MixSeries",
+        "type": "object"
+      },
+      "ModelDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ModelDayValues"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "Per model id; null if the model has no hour on this day",
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "date",
+          "values"
+        ],
+        "title": "ModelDay",
+        "type": "object"
+      },
+      "ModelDayValues": {
+        "properties": {
+          "condition": {
+            "enum": [
+              "clear",
+              "partly_cloudy",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "showers",
+              "rain",
+              "snow_showers",
+              "sleet",
+              "snow",
+              "heavy_rain",
+              "freezing_rain",
+              "hail",
+              "thunderstorm"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "gust_max_kmh": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gust Max Kmh"
+          },
+          "hours_covered": {
+            "title": "Hours Covered",
+            "type": "integer"
+          },
+          "precip_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Mm"
+          },
+          "temp_max_c": {
+            "title": "Temp Max C",
+            "type": "number"
+          },
+          "temp_min_c": {
+            "title": "Temp Min C",
+            "type": "number"
+          }
+        },
+        "required": [
+          "temp_min_c",
+          "temp_max_c",
+          "precip_mm",
+          "gust_max_kmh",
+          "condition",
+          "hours_covered"
+        ],
+        "title": "ModelDayValues",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "properties": {
+          "available": {
+            "description": "false: upstream did not deliver; series are all null",
+            "title": "Available",
+            "type": "boolean"
+          },
+          "horizon_hours": {
+            "description": "Hours from now to the model's last value",
+            "title": "Horizon Hours",
+            "type": "integer"
+          },
+          "id": {
+            "enum": [
+              "mosmix",
+              "icon_d2",
+              "icon_eu",
+              "icon",
+              "ecmwf_ifs",
+              "gfs"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "resolution_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nominal grid spacing; null for MOSMIX (station forecast, no grid)",
+            "title": "Resolution Km"
+          },
+          "run_issued": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Run time where known (MOSMIX). Open-Meteo's forecast API does not report it.",
+            "title": "Run Issued"
+          },
+          "source": {
+            "enum": [
+              "DWD MOSMIX",
+              "Open-Meteo"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "provider",
+          "source",
+          "available",
+          "horizon_hours",
+          "resolution_km",
+          "run_issued"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "ModelSeries": {
+        "description": "Arrays as long as `hours`; null beyond the horizon or where not provided.",
+        "properties": {
+          "condition": {
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "clear",
+                    "partly_cloudy",
+                    "cloudy",
+                    "fog",
+                    "drizzle",
+                    "showers",
+                    "rain",
+                    "snow_showers",
+                    "sleet",
+                    "snow",
+                    "heavy_rain",
+                    "freezing_rain",
+                    "hail",
+                    "thunderstorm"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Condition",
+            "type": "array"
+          },
+          "gust_kmh": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Gust Kmh",
+            "type": "array"
+          },
+          "native": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "true = the model's own output time; false = Open-Meteo filled it in between two output times (or no value). With step_hours > 1: true if the block contains at least one of the model's output times. Lead times are estimated from the usual run times.",
+            "title": "Native"
+          },
+          "precip_mm": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Precip Mm",
+            "type": "array"
+          },
+          "precip_prob_pct": {
+            "description": "Only MOSMIX (R101); null for raw models",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Precip Prob Pct",
+            "type": "array"
+          },
+          "temperature_c": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Temperature C",
+            "type": "array"
+          },
+          "wind_kmh": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Wind Kmh",
+            "type": "array"
+          }
+        },
+        "required": [
+          "temperature_c",
+          "precip_mm",
+          "precip_prob_pct",
+          "wind_kmh",
+          "gust_kmh",
+          "condition"
+        ],
+        "title": "ModelSeries",
+        "type": "object"
+      },
+      "ModelsResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/ModelDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "fetched_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the raw models were fetched upstream",
+            "title": "Fetched At"
+          },
+          "hours": {
+            "description": "Step ends (UTC). Hourly: from the hour containing now. Blocks: block ends",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelInfo"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "series": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelSeries"
+            },
+            "title": "Series",
+            "type": "object"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Station"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MOSMIX station used for the 'mosmix' series"
+          },
+          "step_hours": {
+            "description": "1 = hourly; 3/6 = blocks ending at local 00/06/12/18",
+            "title": "Step Hours",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "station",
+          "models",
+          "step_hours",
+          "hours",
+          "series",
+          "days",
+          "fetched_at",
+          "attribution"
+        ],
+        "title": "ModelsResponse",
+        "type": "object"
+      },
+      "Notice": {
+        "description": "One hint at the point. Own hints are never warnings; `official` ones are the\nDWD's warnings in the DWD's own words.",
+        "properties": {
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DWD warnings: the DWD's colour",
+            "title": "Color"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          },
+          "in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "rain_soon/thunderstorm: minutes from fetch",
+            "title": "In Min"
+          },
+          "key": {
+            "description": "Stable per episode; push sends each key once",
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "dwd_warning",
+              "thunderstorm",
+              "rain_soon",
+              "freezing_rain",
+              "slippery",
+              "gusts",
+              "snow"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "official": {
+            "default": false,
+            "description": "True only for DWD warnings",
+            "title": "Official",
+            "type": "boolean"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DWD warnings: CAP severity",
+            "title": "Severity"
+          },
+          "source": {
+            "enum": [
+              "radar",
+              "konrad3d",
+              "mosmix",
+              "dwd"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "starts_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts At"
+          },
+          "text": {
+            "description": "German sentence, valid at fetch time, e.g. 'Regen in etwa 20 Min.'",
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "text",
+          "source",
+          "key"
+        ],
+        "title": "Notice",
+        "type": "object"
+      },
+      "NoticesResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The sentence under 'Mygge meldet', e.g. 'Trocken bis 16 Uhr, dann Regen'",
+            "title": "Headline"
+          },
+          "notices": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "title": "Notices",
+            "type": "array"
+          }
+        },
+        "required": [
+          "headline",
+          "notices",
+          "attribution"
+        ],
+        "title": "NoticesResponse",
+        "type": "object"
+      },
+      "Now": {
+        "description": "The MOSMIX hour that contains the current time, plus radar at the point.",
+        "properties": {
+          "cloud_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloud Pct"
+          },
+          "condition": {
+            "enum": [
+              "clear",
+              "partly_cloudy",
+              "cloudy",
+              "fog",
+              "drizzle",
+              "showers",
+              "rain",
+              "snow_showers",
+              "sleet",
+              "snow",
+              "heavy_rain",
+              "freezing_rain",
+              "hail",
+              "thunderstorm"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "dew_point_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dew Point C"
+          },
+          "gust_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gust Kmh"
+          },
+          "is_day": {
+            "title": "Is Day",
+            "type": "boolean"
+          },
+          "precip_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Precipitation in that hour",
+            "title": "Precip Mm"
+          },
+          "precip_prob_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precip Prob Pct"
+          },
+          "precip_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rain",
+                  "drizzle",
+                  "snow",
+                  "sleet",
+                  "freezing_rain",
+                  "hail"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Kind from ww of this hour, same rule as hours[].precip_type",
+            "title": "Precip Type"
+          },
+          "radar": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RadarNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "time": {
+            "description": "End of the MOSMIX hour (step time)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "weather_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Raw MOSMIX ww, WMO code table 4677",
+            "title": "Weather Code"
+          },
+          "wind_dir_deg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Dir Deg"
+          },
+          "wind_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Kmh"
+          }
+        },
+        "required": [
+          "time",
+          "temperature_c",
+          "dew_point_c",
+          "weather_code",
+          "condition",
+          "wind_kmh",
+          "gust_kmh",
+          "wind_dir_deg",
+          "precip_mm",
+          "precip_prob_pct",
+          "cloud_pct",
+          "is_day"
+        ],
+        "title": "Now",
+        "type": "object"
+      },
+      "Nowcast": {
+        "description": "Radar nowcast at a point: is it raining, and does that change within ~2 h.\n\nThe app turns this into its headline (\"Kein Regen in den nächsten 2 Stunden\").\n`rain_now` is null when there is no recent radar frame; `covered` is false\noutside the DWD radar composite.",
+        "properties": {
+          "covered": {
+            "title": "Covered",
+            "type": "boolean"
+          },
+          "ends_in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Raining now: minutes until it stops",
+            "title": "Ends In Min"
+          },
+          "horizon_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How far ahead the nowcast reaches from now (usually ~110-120)",
+            "title": "Horizon Min"
+          },
+          "rain_now": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rain Now"
+          },
+          "starts_in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Dry now: minutes until rain starts",
+            "title": "Starts In Min"
+          },
+          "threshold_mm_h": {
+            "default": 0.1,
+            "title": "Threshold Mm H",
+            "type": "number"
+          }
+        },
+        "required": [
+          "covered"
+        ],
+        "title": "Nowcast",
+        "type": "object"
+      },
+      "PlaceCurrent": {
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "enum": [
+                  "clear",
+                  "partly_cloudy",
+                  "cloudy",
+                  "fog",
+                  "drizzle",
+                  "showers",
+                  "rain",
+                  "snow_showers",
+                  "sleet",
+                  "snow",
+                  "heavy_rain",
+                  "freezing_rain",
+                  "hail",
+                  "thunderstorm"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set instead of values when this place failed",
+            "title": "Error"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "enum": [
+                  "out_of_area",
+                  "station_unknown"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "out_of_area: no forecast for this place; station_unknown: the fixed station is gone",
+            "title": "Error Code"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_day": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Day"
+          },
+          "nowcast": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Nowcast"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "precip_outlook": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrecipOutlook"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Station"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "today_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today Max C"
+          },
+          "today_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today Min C"
+          }
+        },
+        "required": [
+          "id",
+          "station"
+        ],
+        "title": "PlaceCurrent",
+        "type": "object"
+      },
+      "PlaceHit": {
+        "properties": {
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only for /v1/places/nearest",
+            "title": "Distance Km"
+          },
+          "id": {
+            "description": "Stable id, 'gn' + GeoNames id",
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "population": {
+            "title": "Population",
+            "type": "integer"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Federal state, to tell places of the same name apart",
+            "title": "Region"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "region",
+          "lat",
+          "lon",
+          "population"
+        ],
+        "title": "PlaceHit",
+        "type": "object"
+      },
+      "PlaceIn": {
+        "properties": {
+          "id": {
+            "description": "The app's own id for the place, echoed back",
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "maxLength": 8,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fixed station; omit = nearest",
+            "title": "Station"
+          }
+        },
+        "required": [
+          "id",
+          "lat",
+          "lon"
+        ],
+        "title": "PlaceIn",
+        "type": "object"
+      },
+      "PlacesResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceHit"
+            },
+            "title": "Places",
+            "type": "array"
+          }
+        },
+        "required": [
+          "places",
+          "attribution"
+        ],
+        "title": "PlacesResponse",
+        "type": "object"
+      },
+      "PointFrame": {
+        "properties": {
+          "iso": {
+            "format": "date-time",
+            "title": "Iso",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "observed",
+              "forecast"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lead_minutes": {
+            "title": "Lead Minutes",
+            "type": "integer"
+          },
+          "precip_mm_h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null = no radar coverage at the point",
+            "title": "Precip Mm H"
+          },
+          "ts": {
+            "description": "Compact UTC stamp YYYYMMDDhhmm, used in tile URLs",
+            "title": "Ts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ts",
+          "iso",
+          "lead_minutes",
+          "kind",
+          "precip_mm_h"
+        ],
+        "title": "PointFrame",
+        "type": "object"
+      },
+      "PrecipOutlook": {
+        "description": "The precipitation sentence, built once on the server for every client.\n\nRadar for now and the next ~2 h, MOSMIX hours after that; the kind always\nfrom ww of the hour (hours[].precip_type). Times are UTC; `text` uses\nEurope/Berlin and is valid at fetch time. Clients that show it later should\nrebuild the minutes from `at`.",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ends_soon/starts_soon: end/start per radar; continues: start of the first dry hour (null if none within 48 h); dry_until: start of the first wet hour",
+            "title": "At"
+          },
+          "in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ends_soon/starts_soon: minutes from fetch, rounded to 5",
+            "title": "In Min"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rain",
+                  "drizzle",
+                  "snow",
+                  "sleet",
+                  "freezing_rain",
+                  "hail",
+                  "precip"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Kind the sentence is about: now when wet, else the coming one. 'precip' = radar shows precipitation but ww has no kind",
+            "title": "Kind"
+          },
+          "source": {
+            "description": "Basis of the time in the sentence: radar nowcast or MOSMIX hours",
+            "enum": [
+              "radar",
+              "forecast"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "ends_soon",
+              "continues",
+              "starts_soon",
+              "dry_until",
+              "dry"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "description": "German sentence, e.g. 'Schnee bis 18 Uhr'",
+            "title": "Text",
+            "type": "string"
+          },
+          "then_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "continues: when the kind changes",
+            "title": "Then At"
+          },
+          "then_kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rain",
+                  "drizzle",
+                  "snow",
+                  "sleet",
+                  "freezing_rain",
+                  "hail",
+                  "precip"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "continues: the kind changes to this before it ends",
+            "title": "Then Kind"
+          }
+        },
+        "required": [
+          "state",
+          "source",
+          "text"
+        ],
+        "title": "PrecipOutlook",
+        "type": "object"
+      },
+      "PushConfig": {
+        "properties": {
+          "ios": {
+            "description": "Server offers iOS push (APNs topic configured)",
+            "title": "Ios",
+            "type": "boolean"
+          },
+          "kinds": {
+            "items": {
+              "enum": [
+                "dwd_warning",
+                "thunderstorm",
+                "rain_soon",
+                "freezing_rain",
+                "slippery",
+                "gusts",
+                "snow",
+                "streu"
+              ],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "vapid_public_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vapid Public Key"
+          },
+          "web": {
+            "description": "Server offers Web Push (VAPID public key configured)",
+            "title": "Web",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ios",
+          "web",
+          "kinds"
+        ],
+        "title": "PushConfig",
+        "type": "object"
+      },
+      "PushPlace": {
+        "properties": {
+          "id": {
+            "description": "The client's place id",
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "kinds": {
+            "description": "Notice kinds to push for this place",
+            "items": {
+              "enum": [
+                "dwd_warning",
+                "thunderstorm",
+                "rain_soon",
+                "freezing_rain",
+                "slippery",
+                "gusts",
+                "snow",
+                "streu"
+              ],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "default": "",
+            "description": "Ignored on input (never stored). In answers: the GeoNames place at the rounded point, as the push names it; empty if none",
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "wake": {
+            "anyOf": [
+              {
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Streu-Wecker (Paket 7): local wake time in 5-minute steps, e.g. '06:30'. Required with kind 'streu', stored only then. The push comes at this time when gritting is needed between waking and two hours later",
+            "title": "Wake"
+          }
+        },
+        "required": [
+          "id",
+          "lat",
+          "lon",
+          "kinds"
+        ],
+        "title": "PushPlace",
+        "type": "object"
+      },
+      "PushSubscriptionIn": {
+        "properties": {
+          "keys": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PushWebKeys"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Web Push only"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/PushPlace"
+            },
+            "maxItems": 20,
+            "title": "Places",
+            "type": "array"
+          },
+          "platform": {
+            "enum": [
+              "ios",
+              "web"
+            ],
+            "title": "Platform",
+            "type": "string"
+          },
+          "quiet_night": {
+            "default": true,
+            "description": "No pushes 22-6 (DWD Severe+ excepted)",
+            "title": "Quiet Night",
+            "type": "boolean"
+          },
+          "token": {
+            "description": "APNs device token (hex) or Web Push endpoint",
+            "maxLength": 1000,
+            "minLength": 8,
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "token",
+          "places"
+        ],
+        "title": "PushSubscriptionIn",
+        "type": "object"
+      },
+      "PushSubscriptionOut": {
+        "properties": {
+          "id": {
+            "description": "Secret handle; keep it to change or delete the subscription",
+            "title": "Id",
+            "type": "string"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/PushPlace"
+            },
+            "title": "Places",
+            "type": "array"
+          },
+          "quiet_night": {
+            "title": "Quiet Night",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "places",
+          "quiet_night"
+        ],
+        "title": "PushSubscriptionOut",
+        "type": "object"
+      },
+      "PushWebKeys": {
+        "properties": {
+          "auth": {
+            "maxLength": 100,
+            "title": "Auth",
+            "type": "string"
+          },
+          "p256dh": {
+            "maxLength": 200,
+            "title": "P256Dh",
+            "type": "string"
+          }
+        },
+        "required": [
+          "p256dh",
+          "auth"
+        ],
+        "title": "PushWebKeys",
+        "type": "object"
+      },
+      "RadarNow": {
+        "properties": {
+          "kind": {
+            "const": "observed",
+            "default": "observed",
+            "title": "Kind",
+            "type": "string"
+          },
+          "precip_mm_h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "RV analysis at the point; null = no radar data",
+            "title": "Precip Mm H"
+          },
+          "time": {
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "precip_mm_h",
+          "time"
+        ],
+        "title": "RadarNow",
+        "type": "object"
+      },
+      "RadarPointResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "ends_in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minutes until nowcast dry, if raining now",
+            "title": "Ends In Min"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/PointFrame"
+            },
+            "title": "Frames",
+            "type": "array"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "rain_now": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when there is no observed frame",
+            "title": "Rain Now"
+          },
+          "starts_in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minutes until nowcast rain, if dry now",
+            "title": "Starts In Min"
+          },
+          "threshold_mm_h": {
+            "title": "Threshold Mm H",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon",
+          "frames",
+          "threshold_mm_h",
+          "rain_now",
+          "starts_in_min",
+          "ends_in_min",
+          "attribution"
+        ],
+        "title": "RadarPointResponse",
+        "type": "object"
+      },
+      "RainBox": {
+        "description": "The tiles `rain` covers. Everything outside is outside the radar.",
+        "properties": {
+          "cols": {
+            "title": "Cols",
+            "type": "integer"
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "integer"
+          },
+          "x0": {
+            "title": "X0",
+            "type": "integer"
+          },
+          "y0": {
+            "title": "Y0",
+            "type": "integer"
+          },
+          "z": {
+            "title": "Z",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "z",
+          "x0",
+          "y0",
+          "cols",
+          "rows"
+        ],
+        "title": "RainBox",
+        "type": "object"
+      },
+      "Runs": {
+        "description": "Issue times of the MOSMIX runs the answer was built from.",
+        "properties": {
+          "mosmix_l_issued": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mosmix L Issued"
+          },
+          "mosmix_s_issued": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mosmix S Issued"
+          }
+        },
+        "title": "Runs",
+        "type": "object"
+      },
+      "Score": {
+        "properties": {
+          "hits": {
+            "title": "Hits",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "hits/total, 0..1; null below the minimum number of days",
+            "title": "Rate"
+          },
+          "total": {
+            "description": "Days that could be judged",
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hits",
+          "total",
+          "rate"
+        ],
+        "title": "Score",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "checked": {
+            "format": "date",
+            "title": "Checked",
+            "type": "string"
+          },
+          "license": {
+            "title": "License",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "used_for": {
+            "title": "Used For",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "used_for",
+          "url",
+          "license",
+          "attribution",
+          "checked"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "SourcesResponse": {
+        "properties": {
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sources"
+        ],
+        "title": "SourcesResponse",
+        "type": "object"
+      },
+      "Station": {
+        "properties": {
+          "distance_km": {
+            "description": "Great-circle distance from the requested point",
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "elevation_m": {
+            "title": "Elevation M",
+            "type": "number"
+          },
+          "id": {
+            "description": "MOSMIX station id, e.g. '10865' or 'P0036'",
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lon",
+          "elevation_m",
+          "distance_km"
+        ],
+        "title": "Station",
+        "type": "object"
+      },
+      "StationsResponse": {
+        "properties": {
+          "product": {
+            "enum": [
+              "MOSMIX_S",
+              "MOSMIX_L"
+            ],
+            "title": "Product",
+            "type": "string"
+          },
+          "run_issued": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Issued"
+          },
+          "stations": {
+            "items": {
+              "$ref": "#/components/schemas/Station"
+            },
+            "title": "Stations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stations",
+          "run_issued",
+          "product"
+        ],
+        "title": "StationsResponse",
+        "type": "object"
+      },
+      "TimelineFrame": {
+        "properties": {
+          "iso": {
+            "format": "date-time",
+            "title": "Iso",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "observed",
+              "forecast"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lead_minutes": {
+            "title": "Lead Minutes",
+            "type": "integer"
+          },
+          "rain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One bit per tile of rain_box, row by row, four per hex digit, lowest bit first. 0 = the tile is empty, do not fetch it. null = unknown, fetch",
+            "title": "Rain"
+          },
+          "ts": {
+            "description": "Compact UTC stamp YYYYMMDDhhmm, used in tile URLs",
+            "title": "Ts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ts",
+          "iso",
+          "lead_minutes",
+          "kind"
+        ],
+        "title": "TimelineFrame",
+        "type": "object"
+      },
+      "TypeEntry": {
+        "properties": {
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "swatch_png": {
+            "title": "Swatch Png",
+            "type": "string"
+          },
+          "texture": {
+            "title": "Texture",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texture",
+          "labels",
+          "swatch_png"
+        ],
+        "title": "TypeEntry",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WarningItem": {
+        "properties": {
+          "areas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Areas",
+            "type": "array"
+          },
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "onset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Onset"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string"
+          },
+          "severity_label": {
+            "title": "Severity Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "event",
+          "headline",
+          "severity",
+          "severity_label",
+          "color",
+          "onset",
+          "expires",
+          "areas"
+        ],
+        "title": "WarningItem",
+        "type": "object"
+      },
+      "WarningsResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "geojson": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only with include_geometry=true",
+            "title": "Geojson"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "warnings",
+          "attribution"
+        ],
+        "title": "WarningsResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "DWD MOSMIX at the nearest station, RV radar with 2 h nowcast, official DWD warnings. All data: Deutscher Wetterdienst.",
+    "title": "MyggeWetter API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/v1/accuracy": {
+      "get": {
+        "description": "Trefferquote of the last 30 days at a MOSMIX station, plus 'Stimmt nicht' counts.",
+        "operationId": "accuracy_v1_accuracy_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "station",
+            "required": true,
+            "schema": {
+              "maxLength": 8,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9_]+$",
+              "title": "Station",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccuracyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accuracy",
+        "tags": [
+          "accuracy"
+        ]
+      }
+    },
+    "/v1/alltag": {
+      "get": {
+        "description": "Streu-Wecker and Scheibe kratzen for the next departure (today or tomorrow).",
+        "operationId": "get_alltag_v1_alltag_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Local wake time, 5-minute steps",
+            "in": "query",
+            "name": "wake",
+            "required": false,
+            "schema": {
+              "default": "06:30",
+              "description": "Local wake time, 5-minute steps",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Wake",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Local departure time",
+            "in": "query",
+            "name": "depart",
+            "required": false,
+            "schema": {
+              "default": "07:30",
+              "description": "Local departure time",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Depart",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlltagResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Alltag",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/ask": {
+      "get": {
+        "description": "The questions Mygge answers, grouped as the client lists them.",
+        "operationId": "catalog_v1_ask_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskCatalogResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Catalog",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/v1/ask/{question}": {
+      "get": {
+        "description": "Mygge's answer to one question at a place. Nothing is stored.",
+        "operationId": "ask_v1_ask__question__get",
+        "parameters": [
+          {
+            "description": "Question id from GET /v1/ask",
+            "in": "path",
+            "name": "question",
+            "required": true,
+            "schema": {
+              "description": "Question id from GET /v1/ask",
+              "maxLength": 32,
+              "title": "Question",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          },
+          {
+            "description": "Alltag questions: wake time",
+            "in": "query",
+            "name": "wake",
+            "required": false,
+            "schema": {
+              "default": "06:30",
+              "description": "Alltag questions: wake time",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Wake",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Alltag questions: departure",
+            "in": "query",
+            "name": "depart",
+            "required": false,
+            "schema": {
+              "default": "07:30",
+              "description": "Alltag questions: departure",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Depart",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "code station_unknown: the fixed station is not in the current run. Without code: unknown question id"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/v1/current": {
+      "post": {
+        "description": "Now, today's high/low and the nowcast for up to 20 places in one call (Orte list).",
+        "operationId": "current_v1_current_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Current",
+        "tags": [
+          "forecast"
+        ]
+      }
+    },
+    "/v1/feedback": {
+      "post": {
+        "description": "One 'Stimmt nicht' press for a forecast hour at a station.",
+        "operationId": "feedback_v1_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Feedback",
+        "tags": [
+          "accuracy"
+        ]
+      }
+    },
+    "/v1/forecast": {
+      "get": {
+        "description": "Now, the next 48 hours (MOSMIX_S), 10 days (MOSMIX_L) and the radar nowcast.",
+        "operationId": "forecast_v1_forecast_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Fixed MOSMIX station id; omit for the nearest",
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fixed MOSMIX station id; omit for the nearest",
+              "title": "Station"
+            }
+          },
+          {
+            "description": "48 or 240 hourly entries",
+            "in": "query",
+            "name": "hours",
+            "required": false,
+            "schema": {
+              "default": 48,
+              "description": "48 or 240 hourly entries",
+              "title": "Hours",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "code out_of_area: no forecast for this place; code station_unknown: the fixed station is not in the current run"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast",
+        "tags": [
+          "forecast"
+        ]
+      }
+    },
+    "/v1/mix": {
+      "get": {
+        "description": "Modell Mygge: weighted mix, 10-90 % band and model agreement, 240 h and 10 days.",
+        "operationId": "mix_v1_mix_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Fixed MOSMIX station; omit = nearest",
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fixed MOSMIX station; omit = nearest",
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MixResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "code out_of_area: no forecast for this place; code station_unknown: the fixed station is not in the current run"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mix",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "description": "MOSMIX and ICON-D2, ICON-EU, ICON, ECMWF IFS, GFS for 240 hours and 10 days.",
+        "operationId": "models_v1_models_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "1, 3 or 6 hour steps",
+            "in": "query",
+            "name": "step_hours",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "description": "1, 3 or 6 hour steps",
+              "title": "Step Hours",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Fixed MOSMIX station; omit = nearest",
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fixed MOSMIX station; omit = nearest",
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "code out_of_area: no forecast for this place; code station_unknown: the fixed station is not in the current run"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Models",
+        "tags": [
+          "models"
+        ]
+      }
+    },
+    "/v1/notices": {
+      "get": {
+        "description": "Mygge meldet: hints for the next hours, official DWD warnings first.",
+        "operationId": "get_notices_v1_notices_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "code out_of_area: no forecast for this place; code station_unknown: the fixed station is not in the current run"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Notices",
+        "tags": [
+          "notices"
+        ]
+      }
+    },
+    "/v1/places": {
+      "get": {
+        "operationId": "search_v1_places_get",
+        "parameters": [
+          {
+            "description": "Beginning of a place name",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "description": "Beginning of a place name",
+              "maxLength": 80,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search",
+        "tags": [
+          "places"
+        ]
+      }
+    },
+    "/v1/places/nearest": {
+      "get": {
+        "description": "The closest named place, preferring real towns over tiny hamlets nearby.",
+        "operationId": "nearest_v1_places_nearest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nearest",
+        "tags": [
+          "places"
+        ]
+      }
+    },
+    "/v1/push/config": {
+      "get": {
+        "description": "What clients may offer. The API pod only holds the public parts (VAPID public\nkey, APNs topic); the private keys live in the push CronJob.",
+        "operationId": "config_v1_push_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Config",
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/v1/push/subscriptions": {
+      "post": {
+        "description": "Create, or replace the subscription with the same token. Call again on app\nstart: that keeps it from expiring and keeps the places in step.",
+        "operationId": "subscribe_v1_push_subscriptions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushSubscriptionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Subscribe",
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/v1/push/subscriptions/{sub_id}": {
+      "delete": {
+        "operationId": "unsubscribe_v1_push_subscriptions__sub_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sub_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "title": "Sub Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unsubscribe",
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/v1/radar/frames": {
+      "get": {
+        "description": "Every stored RV frame, ascending by valid time (24 h history + nowcast).",
+        "operationId": "radar_frames_v1_radar_frames_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FramesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Radar Frames",
+        "tags": [
+          "radar"
+        ]
+      }
+    },
+    "/v1/radar/legend": {
+      "get": {
+        "description": "Colours and textures, server-owned so map and legend cannot drift apart.",
+        "operationId": "radar_legend_v1_radar_legend_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "palette",
+            "required": false,
+            "schema": {
+              "default": "standard",
+              "title": "Palette",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegendResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Radar Legend",
+        "tags": [
+          "radar"
+        ]
+      }
+    },
+    "/v1/radar/point": {
+      "get": {
+        "description": "Precipitation at one point: last hour observed + 2 h nowcast, and start/stop.",
+        "operationId": "radar_point_v1_radar_point_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RadarPointResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Radar Point",
+        "tags": [
+          "radar"
+        ]
+      }
+    },
+    "/v1/radar/tile/{ts}/{z}/{x}/{y}.png": {
+      "get": {
+        "description": "One 256x256 XYZ tile: RV intensity as colour, HG type as texture.",
+        "operationId": "radar_tile_v1_radar_tile__ts___z___x___y__png_get",
+        "parameters": [
+          {
+            "description": "Compact UTC stamp, YYYYMMDDhhmm",
+            "in": "path",
+            "name": "ts",
+            "required": true,
+            "schema": {
+              "description": "Compact UTC stamp, YYYYMMDDhhmm",
+              "title": "Ts",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "z",
+            "required": true,
+            "schema": {
+              "maximum": 18,
+              "minimum": 0,
+              "title": "Z",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "x",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "X",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "y",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Y",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "'standard' (map) or 'muted' (place-page background)",
+            "in": "query",
+            "name": "palette",
+            "required": false,
+            "schema": {
+              "default": "standard",
+              "description": "'standard' (map) or 'muted' (place-page background)",
+              "title": "Palette",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No frame"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Radar Tile",
+        "tags": [
+          "radar"
+        ]
+      }
+    },
+    "/v1/sources": {
+      "get": {
+        "description": "Licence list: source, licence, attribution, date checked.",
+        "operationId": "sources_v1_sources_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sources",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/v1/stations/nearest": {
+      "get": {
+        "description": "The closest MOSMIX stations with distance and elevation, nearest first (Station sheet).",
+        "operationId": "nearest_stations_v1_stations_nearest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Drop stations further away",
+            "in": "query",
+            "name": "max_km",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "maximum": 500,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Drop stations further away",
+              "title": "Max Km"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Nearest Stations",
+        "tags": [
+          "forecast"
+        ]
+      }
+    },
+    "/v1/warnings": {
+      "get": {
+        "description": "Warnings in force or announced; with lat+lon only those covering the point.",
+        "operationId": "warnings_v1_warnings_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_geometry",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Geometry",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Warnings",
+        "tags": [
+          "warnings"
+        ]
+      }
+    }
+  }
+}

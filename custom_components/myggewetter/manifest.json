@@ -1,0 +1,12 @@
+{
+  "domain": "myggewetter",
+  "name": "MyggeWetter",
+  "codeowners": ["@conuti-das"],
+  "config_flow": true,
+  "documentation": "https://github.com/conuti-das/myggewetter/tree/main/homeassistant",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/conuti-das/myggewetter/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

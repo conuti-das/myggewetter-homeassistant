@@ -1,0 +1,83 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a MyggeWetter place",
+        "description": "Search for a place in Germany by name, or leave the search empty and pick the point on the map (default: your Home Assistant home). Forecast and radar come from the Deutscher Wetterdienst.",
+        "data": {
+          "name": "Name",
+          "search": "Search place",
+          "location": "Location",
+          "base_url": "API address"
+        },
+        "data_description": {
+          "name": "Optional. Defaults to the place name or your home's name.",
+          "search": "E.g. Köln or Bad Tölz. Leave empty to use the map.",
+          "base_url": "Only for your own MyggeWetter server."
+        }
+      },
+      "place": {
+        "title": "Pick the place",
+        "data": {
+          "place": "Place"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the MyggeWetter API.",
+      "out_of_area": "No forecast for this place. MyggeWetter covers Germany and its surroundings.",
+      "no_places": "No place found."
+    },
+    "abort": {
+      "already_configured": "This place is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alltagshilfe",
+        "description": "Wake and departure time for the gritting alarm and the windscreen hint (needs MyggeWetter API v15).",
+        "data": {
+          "wake": "Wake time",
+          "depart": "Departure time"
+        }
+      }
+    },
+    "error": {
+      "time_step": "Use a time in 5-minute steps, e.g. 06:30."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precip_outlook": { "name": "Precipitation outlook" },
+      "rain_starts_in": { "name": "Rain starts in" },
+      "rain_ends_in": { "name": "Rain ends in" },
+      "radar_precip_intensity": { "name": "Radar precipitation" },
+      "mygge_meldet": { "name": "Mygge meldet" },
+      "notice_count": { "name": "Notices" },
+      "streu": {
+        "name": "Gritting alarm",
+        "state": {
+          "streuen": "Grit",
+          "nicht_noetig": "Not needed",
+          "unklar": "Unclear"
+        }
+      },
+      "scheibe": {
+        "name": "Windscreen",
+        "state": {
+          "eis": "Ice",
+          "schnee": "Snow",
+          "reif": "Frost",
+          "trocken": "Dry",
+          "frei": "Clear",
+          "unklar": "Unclear"
+        }
+      }
+    },
+    "binary_sensor": {
+      "raining": { "name": "Raining (radar)" },
+      "dwd_warning": { "name": "DWD warning" }
+    }
+  }
+}

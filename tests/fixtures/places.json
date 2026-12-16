@@ -1,0 +1,14 @@
+{
+ "places": [
+  {
+   "id": "gn2886242",
+   "name": "Köln",
+   "region": "Nordrhein-Westfalen",
+   "lat": 50.9333,
+   "lon": 6.95,
+   "population": 963395,
+   "distance_km": null
+  }
+ ],
+ "attribution": "Orte: GeoNames (geonames.org), CC BY 4.0"
+}

@@ -1,0 +1,32 @@
+{
+ "headline": "Regen in etwa 25 Min.",
+ "notices": [
+  {
+   "key": "rain_soon:2026-12-16T21:00",
+   "kind": "rain_soon",
+   "official": false,
+   "source": "radar",
+   "title": "Regen",
+   "text": "Regen in etwa 25 Min.",
+   "in_min": 25,
+   "starts_at": "2026-12-16T21:00:00Z",
+   "ends_at": null,
+   "severity": null,
+   "color": null
+  },
+  {
+   "key": "dwd:abc",
+   "kind": "dwd_warning",
+   "official": true,
+   "source": "dwd",
+   "title": "Amtliche WARNUNG vor GLÄTTE",
+   "text": "Glätte",
+   "in_min": null,
+   "starts_at": "2026-12-16T18:00:00Z",
+   "ends_at": "2026-12-17T10:00:00Z",
+   "severity": "Minor",
+   "color": "#ffff00"
+  }
+ ],
+ "attribution": "Mygge meldet: Hinweise aus DWD MOSMIX, RV-Radar und KONRAD3D, keine amtliche Warnung. Amtliche Warnungen: Quelle: Deutscher Wetterdienst"
+}
