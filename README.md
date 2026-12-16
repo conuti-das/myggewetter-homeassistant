@@ -42,9 +42,7 @@ Voraussetzung: Home Assistant 2025.6 oder neuer (getestet mit 2026.10).
 kopieren, Home Assistant neu starten.
 
 **HACS (benutzerdefiniertes Repository):** In HACS → Integrationen → ⋮ → Benutzerdefinierte Repositories
-die Adresse dieses Repositorys mit Typ „Integration“ eintragen, „MyggeWetter“ installieren, neu starten.
-Das geht nur, wenn das Repository öffentlich ist; dieses Verzeichnis ist dafür so aufgebaut, dass es
-1:1 die Wurzel eines eigenen Repositorys sein kann (`custom_components/`, `hacs.json`, `README.md`).
+`https://github.com/conuti-das/myggewetter-homeassistant` mit Typ „Integration“ eintragen, „MyggeWetter“ installieren, neu starten.
 
 Danach: Einstellungen → Geräte & Dienste → Integration hinzufügen → „MyggeWetter“. Ort per Name suchen
 (GeoNames, Deutschland) oder auf der Karte wählen; Standard ist dein Zuhause. Jeden weiteren Ort
@@ -82,5 +80,9 @@ python3.14 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 ```
 
-`tests/test_contract.py` prüft die Test-Antworten gegen den API-Vertrag: im Monorepo gegen
-`../api/openapi.json`, eigenständig gegen die Kopie `tests/fixtures/openapi.json`.
+`tests/test_contract.py` prüft die Test-Antworten gegen die Kopie des API-Vertrags in
+`tests/fixtures/openapi.json`. Bei einer API-Änderung die Kopie erneuern.
+
+## Lizenz
+
+Code dieser Integration: MIT, siehe [LICENSE](LICENSE). Für die Wetterdaten gelten die oben genannten Quellenlizenzen.
