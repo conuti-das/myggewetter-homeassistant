@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "sensor": {
+      "precip_outlook": { "default": "mdi:weather-partly-rainy" },
+      "rain_starts_in": { "default": "mdi:timer-sand" },
+      "rain_ends_in": { "default": "mdi:timer-sand-complete" },
+      "radar_precip_intensity": { "default": "mdi:radar" },
+      "mygge_meldet": { "default": "mdi:message-badge-outline" },
+      "notice_count": { "default": "mdi:bell-outline" },
+      "streu": {
+        "default": "mdi:snowflake-alert",
+        "state": {
+          "streuen": "mdi:snowflake-alert",
+          "nicht_noetig": "mdi:check-circle-outline",
+          "unklar": "mdi:help-circle-outline"
+        }
+      },
+      "scheibe": {
+        "default": "mdi:car-defrost-front",
+        "state": {
+          "eis": "mdi:car-defrost-front",
+          "schnee": "mdi:snowflake",
+          "reif": "mdi:snowflake-variant",
+          "trocken": "mdi:car-outline",
+          "frei": "mdi:car-outline",
+          "unklar": "mdi:help-circle-outline"
+        }
+      }
+    },
+    "binary_sensor": {
+      "raining": { "default": "mdi:weather-sunny", "state": { "on": "mdi:weather-pouring" } },
+      "dwd_warning": { "default": "mdi:shield-check-outline", "state": { "on": "mdi:alert" } }
+    }
+  }
+}
