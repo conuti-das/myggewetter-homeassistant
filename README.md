@@ -57,6 +57,16 @@ Namen gibt es auf Deutsch und Englisch, mit englischer Oberfläche heißen die E
 > **Wichtig:** „Mygge meldet“, Streu-Wecker und Scheibe kratzen sind Einschätzungen, **keine amtlichen Warnungen**.
 > Amtlich ist nur, was der Sensor „DWD-Warnung“ zeigt.
 
+## Dieselben Daten in der Web-App
+
+Die Integration nutzt dieselbe API wie die Web-App [wetter.mygge.de](https://wetter.mygge.de). Die Bilder unten zeigen die **Web-App** in der sachlichen Ansicht, nicht Home Assistant: links dunkel, rechts hell. Aufgenommen am 22.12.2026 für Köln, mit echten Daten.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/conuti-das/myggewetter-homeassistant/main/docs/images/webapp-sachlich-dunkel.png" width="280" alt="Web-App MyggeWetter, sachliche Ansicht, dunkel">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/conuti-das/myggewetter-homeassistant/main/docs/images/webapp-sachlich-hell.png" width="280" alt="Web-App MyggeWetter, sachliche Ansicht, hell">
+</p>
+
 ## Installation
 
 Voraussetzung: Home Assistant 2025.6 oder neuer (getestet mit 2026.10 und 2026.12). Das eigene Mygge-Logo in der
