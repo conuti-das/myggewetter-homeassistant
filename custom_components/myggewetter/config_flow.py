@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CONF_NAME
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     LocationSelector,
@@ -20,6 +23,7 @@ import voluptuous as vol
 
 from .api import MyggeApi, MyggeError, MyggeOutOfArea
 from .const import (
+    CONF_ADVANCED,
     CONF_BASE_URL,
     CONF_DEPART,
     CONF_PLACE,
@@ -31,24 +35,18 @@ from .const import (
     DOMAIN,
 )
 
+_LOGGER = logging.getLogger(__name__)
+
 
 def _unique_id(lat: float, lon: float) -> str:
     # ~100 m: the same place twice is a mistake, two streets apart is not.
     return f"{lat:.3f},{lon:.3f}"
 
 
-def _hhmm(value: str | None) -> str | None:
+def _hhmm(value: str) -> str | None:
     """'06:30:00' -> '06:30'; None if not on a 5-minute step (the API needs that)."""
-    if not value or len(value) < 5:
-        return None
-    hhmm = value[:5]
-    try:
-        hours, minutes = int(hhmm[:2]), int(hhmm[3:5])
-    except ValueError:
-        return None
-    if not (0 <= hours < 24 and 0 <= minutes < 60) or minutes % 5:
-        return None
-    return hhmm
+    time = cv.time(value)  # the TimeSelector has already checked the format
+    return None if time.minute % 5 else f"{time:%H:%M}"
 
 
 class MyggeConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -78,6 +76,10 @@ class MyggeConfigFlow(ConfigFlow, domain=DOMAIN):
         except MyggeError:
             errors["base"] = "cannot_connect"
             return None
+        except Exception:
+            _LOGGER.exception("Unexpected error while checking the place")
+            errors["base"] = "unknown"
+            return None
         data = {CONF_LATITUDE: lat, CONF_LONGITUDE: lon}
         if self._base_url != DEFAULT_BASE_URL:
             data[CONF_BASE_URL] = self._base_url
@@ -86,7 +88,7 @@ class MyggeConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            self._base_url = user_input.get(CONF_BASE_URL) or DEFAULT_BASE_URL
+            self._base_url = user_input[CONF_ADVANCED].get(CONF_BASE_URL) or DEFAULT_BASE_URL
             self._name = (user_input.get(CONF_NAME) or "").strip() or None
             search = (user_input.get(CONF_SEARCH) or "").strip()
             if search:
@@ -94,6 +96,9 @@ class MyggeConfigFlow(ConfigFlow, domain=DOMAIN):
                     hits = await self._api().places(search)
                 except MyggeError:
                     errors["base"] = "cannot_connect"
+                except Exception:
+                    _LOGGER.exception("Unexpected error while searching for a place")
+                    errors["base"] = "unknown"
                 else:
                     if not hits:
                         errors[CONF_SEARCH] = "no_places"
@@ -117,9 +122,12 @@ class MyggeConfigFlow(ConfigFlow, domain=DOMAIN):
             vol.Optional(CONF_NAME): TextSelector(),
             vol.Optional(CONF_SEARCH): TextSelector(),
             vol.Required(CONF_LOCATION, default=home): LocationSelector(),
+            # Only for people with their own server, so closed by default.
+            vol.Required(CONF_ADVANCED): section(
+                vol.Schema({vol.Optional(CONF_BASE_URL, default=DEFAULT_BASE_URL): TextSelector()}),
+                {"collapsed": True},
+            ),
         }
-        if self.show_advanced_options:
-            fields[vol.Optional(CONF_BASE_URL, default=DEFAULT_BASE_URL)] = TextSelector()
         return self.async_show_form(
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(vol.Schema(fields), user_input),
@@ -163,8 +171,8 @@ class MyggeOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            wake = _hhmm(user_input.get(CONF_WAKE))
-            depart = _hhmm(user_input.get(CONF_DEPART))
+            wake = _hhmm(user_input[CONF_WAKE])
+            depart = _hhmm(user_input[CONF_DEPART])
             if wake is None:
                 errors[CONF_WAKE] = "time_step"
             if depart is None:

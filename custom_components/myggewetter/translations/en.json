@@ -7,26 +7,36 @@
         "data": {
           "name": "Name",
           "search": "Search place",
-          "location": "Location",
-          "base_url": "API address"
+          "location": "Location"
         },
         "data_description": {
           "name": "Optional. Defaults to the place name or your home's name.",
           "search": "E.g. Köln or Bad Tölz. Leave empty to use the map.",
-          "base_url": "Only for your own MyggeWetter server."
+          "location": "The point the forecast is for. Used when the search is empty."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "data": { "base_url": "API address" },
+            "data_description": { "base_url": "Only for your own MyggeWetter server." }
+          }
         }
       },
       "place": {
         "title": "Pick the place",
         "data": {
           "place": "Place"
+        },
+        "data_description": {
+          "place": "Several places can share a name. The state in brackets tells them apart."
         }
       }
     },
     "error": {
       "cannot_connect": "Could not reach the MyggeWetter API.",
       "out_of_area": "No forecast for this place. MyggeWetter covers Germany and its surroundings.",
-      "no_places": "No place found."
+      "no_places": "No place found.",
+      "unknown": "Unexpected error. Details are in the Home Assistant log."
     },
     "abort": {
       "already_configured": "This place is already set up."
@@ -40,6 +50,10 @@
         "data": {
           "wake": "Wake time",
           "depart": "Departure time"
+        },
+        "data_description": {
+          "wake": "When you get up. The gritting alarm looks ahead to this time. 5-minute steps.",
+          "depart": "When you leave by car. The windscreen hint is for this time. 5-minute steps."
         }
       }
     },

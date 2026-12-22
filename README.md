@@ -89,6 +89,16 @@ nach `<config>/custom_components/myggewetter` kopieren und Home Assistant neu st
 Jeden weiteren Ort genauso hinzufügen. Unter **Konfigurieren** stellst du Aufsteh- und Abfahrtszeit für
 die Alltagshilfe ein (5-Minuten-Schritte, Standard 06:30 / 07:30).
 
+## Entfernen
+
+1. **Einstellungen → Geräte & Dienste → MyggeWetter** öffnen, beim Ort auf ⋮ und **Löschen**. Das für jeden Ort wiederholen.
+2. In HACS „MyggeWetter“ öffnen, ⋮ → **Entfernen**. Bei manueller Installation stattdessen den Ordner
+   `<config>/custom_components/myggewetter` löschen.
+3. Home Assistant neu starten.
+
+Karten und Automationen, die MyggeWetter-Entitäten nutzen, löschst du selbst. Ein Konto gibt es nicht, online
+musst du also nichts abmelden.
+
 ## Beispiel-Dashboard
 
 Das Dashboard im Bild oben, zum Einfügen im Dashboard-Editor (⋮ → Raw-Konfigurationseditor).
