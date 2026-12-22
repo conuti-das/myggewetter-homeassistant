@@ -295,7 +295,8 @@
                 "enum": [
                   "eisregen",
                   "glaette",
-                  "schnee"
+                  "schnee",
+                  "reif"
                 ],
                 "type": "string"
               },
@@ -358,6 +359,75 @@
         "title": "AlltagStreu",
         "type": "object"
       },
+      "AnziehenHint": {
+        "description": "Was ziehe ich an: today's daytime (7 to 20 Uhr), in the evening tomorrow's.",
+        "properties": {
+          "feels_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feels Max C"
+          },
+          "feels_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feels Min C"
+          },
+          "rain": {
+            "default": false,
+            "title": "Rain",
+            "type": "boolean"
+          },
+          "snow": {
+            "default": false,
+            "title": "Snow",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "kalt",
+              "kuehl",
+              "mild",
+              "warm",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "windy": {
+            "default": false,
+            "description": "Gusts from 50 km/h",
+            "title": "Windy",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "AnziehenHint",
+        "type": "object"
+      },
       "AskCatalogResponse": {
         "properties": {
           "groups": {
@@ -373,10 +443,19 @@
             "type": "string"
           },
           "questions": {
+            "description": "Questions offered now (season, and with a place the forecast); every id of the full catalogue still answers",
             "items": {
               "$ref": "#/components/schemas/AskQuestion"
             },
             "title": "Questions",
+            "type": "array"
+          },
+          "suggested": {
+            "description": "Up to two question ids that fit now, most fitting first; the client shows these and keeps the rest behind 'Mehr'",
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggested",
             "type": "array"
           }
         },
@@ -476,6 +555,209 @@
           "attribution"
         ],
         "title": "AskResponse",
+        "type": "object"
+      },
+      "BioEffect": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "title": "BioEffect",
+        "type": "object"
+      },
+      "BioPeriod": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "effects": {
+            "items": {
+              "$ref": "#/components/schemas/BioEffect"
+            },
+            "title": "Effects",
+            "type": "array"
+          },
+          "period": {
+            "enum": [
+              "Vormittag",
+              "Nachmittag"
+            ],
+            "title": "Period",
+            "type": "string"
+          },
+          "recommendations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Recommendations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "period",
+          "effects",
+          "recommendations"
+        ],
+        "title": "BioPeriod",
+        "type": "object"
+      },
+      "BodenNow": {
+        "properties": {
+          "smi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Soil moisture index 9-27 cm: 0 wilting point, 1 field capacity, >1 wetter",
+            "title": "Smi"
+          },
+          "smi_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "'sehr trocken', 'trocken', 'feucht', 'nass'",
+            "title": "Smi Text"
+          },
+          "temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Soil temperature at 6 cm (box mean over land)",
+            "title": "Temp C"
+          },
+          "temp_max_48h_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Max 48H C"
+          },
+          "temp_min_48h_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp Min 48H C"
+          },
+          "temp_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "German gardener's reading, e.g. 'Winterruhe'",
+            "title": "Temp Text"
+          },
+          "time": {
+            "description": "Model step closest to now (3-hourly)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "title": "BodenNow",
+        "type": "object"
+      },
+      "ClimateStation": {
+        "description": "DWD climate station whose normals 1991-2020 are used.",
+        "properties": {
+          "distance_km": {
+            "description": "From the forecast station",
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "elevation_m": {
+            "title": "Elevation M",
+            "type": "number"
+          },
+          "id": {
+            "description": "DWD Stations_id (CDC), not the MOSMIX id",
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "state": {
+            "description": "Bundesland",
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lon",
+          "elevation_m",
+          "distance_km",
+          "state"
+        ],
+        "title": "ClimateStation",
         "type": "object"
       },
       "CurrentRequest": {
@@ -902,6 +1184,188 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "ExtrasResponse": {
+        "properties": {
+          "anziehen": {
+            "$ref": "#/components/schemas/AnziehenHint"
+          },
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "pflanzen": {
+            "$ref": "#/components/schemas/PflanzenHint"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "pflanzen",
+          "anziehen",
+          "attribution"
+        ],
+        "title": "ExtrasResponse",
+        "type": "object"
+      },
+      "FahrtPlane": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "index": {
+            "description": "Lage der Ebene innerhalb einer Stunde (0-3)",
+            "title": "Index",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "name",
+          "description"
+        ],
+        "title": "FahrtPlane",
+        "type": "object"
+      },
+      "FahrtResponse": {
+        "description": "Vorgerechnete Fahrtwetter-Felder; das Gerät liest sie entlang seiner Route aus.",
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "frames": {
+            "default": 0,
+            "title": "Frames",
+            "type": "integer"
+          },
+          "glaette": {
+            "description": "Bit 0-1 der Ebene 2",
+            "items": {
+              "$ref": "#/components/schemas/FilmKind"
+            },
+            "title": "Glaette",
+            "type": "array"
+          },
+          "grid": {
+            "$ref": "#/components/schemas/FilmGrid"
+          },
+          "kinds": {
+            "description": "Niederschlagsart, obere 4 Bit der Ebene 0",
+            "items": {
+              "$ref": "#/components/schemas/FilmKind"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "model": {
+            "description": "Quellmodell, derzeit ICON-D2",
+            "title": "Model",
+            "type": "string"
+          },
+          "planes": {
+            "items": {
+              "$ref": "#/components/schemas/FahrtPlane"
+            },
+            "title": "Planes",
+            "type": "array"
+          },
+          "raw_bytes": {
+            "default": 0,
+            "title": "Raw Bytes",
+            "type": "integer"
+          },
+          "run": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Modelllauf (UTC); null = noch keiner geladen",
+            "title": "Run"
+          },
+          "sicht": {
+            "description": "Bit 2-3 der Ebene 2",
+            "items": {
+              "$ref": "#/components/schemas/FilmKind"
+            },
+            "title": "Sicht",
+            "type": "array"
+          },
+          "step_h": {
+            "default": 1,
+            "title": "Step H",
+            "type": "integer"
+          },
+          "thresholds_mm": {
+            "description": "Mengenstufen, untere 4 Bit der Ebene 0",
+            "items": {
+              "type": "number"
+            },
+            "title": "Thresholds Mm",
+            "type": "array"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bytes: frames x 4 Ebenen x ny x nx, Stunde für Stunde, je Ebene Zeile 0 im Norden; gzip über Content-Encoding",
+            "title": "Url"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ende der ersten Stunde (UTC)",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "required": [
+          "model",
+          "grid",
+          "planes",
+          "kinds",
+          "thresholds_mm",
+          "glaette",
+          "sicht",
+          "attribution"
+        ],
+        "title": "FahrtResponse",
+        "type": "object"
+      },
       "FeedbackCounts": {
         "properties": {
           "by_kind": {
@@ -1002,6 +1466,249 @@
           "message"
         ],
         "title": "FeedbackOut",
+        "type": "object"
+      },
+      "FilmGrid": {
+        "properties": {
+          "block": {
+            "description": "Zugrichtung: Zellen je Block (Kante)",
+            "title": "Block",
+            "type": "integer"
+          },
+          "cell": {
+            "description": "Kantenlänge einer Zelle in Kartenpixeln",
+            "title": "Cell",
+            "type": "integer"
+          },
+          "motion_unit_px": {
+            "description": "Kartenpixel je Stunde pro Einheit der Zugrichtung",
+            "title": "Motion Unit Px",
+            "type": "integer"
+          },
+          "mx": {
+            "title": "Mx",
+            "type": "integer"
+          },
+          "my": {
+            "title": "My",
+            "type": "integer"
+          },
+          "nx": {
+            "title": "Nx",
+            "type": "integer"
+          },
+          "ny": {
+            "title": "Ny",
+            "type": "integer"
+          },
+          "x0": {
+            "description": "Kartenpixel 0 = Web-Mercator-Pixel x0 dieser Zoomstufe",
+            "title": "X0",
+            "type": "integer"
+          },
+          "y0": {
+            "title": "Y0",
+            "type": "integer"
+          },
+          "zoom": {
+            "description": "Web-Mercator-Zoomstufe der Kartenpixel",
+            "title": "Zoom",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "zoom",
+          "x0",
+          "y0",
+          "cell",
+          "nx",
+          "ny",
+          "block",
+          "mx",
+          "my",
+          "motion_unit_px"
+        ],
+        "title": "FilmGrid",
+        "type": "object"
+      },
+      "FilmKind": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "FilmKind",
+        "type": "object"
+      },
+      "FilmListResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "grid": {
+            "$ref": "#/components/schemas/FilmGrid"
+          },
+          "kinds": {
+            "description": "Obere 4 Bit eines Bytes; 0 = trocken, 255 = keine Daten",
+            "items": {
+              "$ref": "#/components/schemas/FilmKind"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/FilmModelOut"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "spread": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FilmModelOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Layer „Modelle uneinig“: je 3-h-Fenster ein Byte je Zelle, 0 einig/trocken, 1 leicht uneinig, 2 uneinig, 255 keine Aussage (weniger als 3 Modelle)"
+          },
+          "spread_models": {
+            "description": "Modelle, deren neueste Läufe der Layer vergleicht",
+            "items": {
+              "type": "string"
+            },
+            "title": "Spread Models",
+            "type": "array"
+          },
+          "thresholds_mm": {
+            "description": "Untere 4 Bit: Stufe n heißt mindestens thresholds_mm[n-1] mm je Stunde",
+            "items": {
+              "type": "number"
+            },
+            "title": "Thresholds Mm",
+            "type": "array"
+          }
+        },
+        "required": [
+          "models",
+          "grid",
+          "kinds",
+          "thresholds_mm",
+          "attribution"
+        ],
+        "title": "FilmListResponse",
+        "type": "object"
+      },
+      "FilmModelOut": {
+        "properties": {
+          "frames": {
+            "default": 0,
+            "title": "Frames",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "motion_step_h": {
+            "default": 3,
+            "description": "Abstand der Zugrichtungs-Schritte ab Stunde 0",
+            "title": "Motion Step H",
+            "type": "integer"
+          },
+          "motion_steps": {
+            "default": 0,
+            "description": "Zahl der Zugrichtungs-Schritte nach den Filmbytes",
+            "title": "Motion Steps",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "resolution_km": {
+            "title": "Resolution Km",
+            "type": "number"
+          },
+          "run": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lauf (UTC); null = noch kein Lauf geladen",
+            "title": "Run"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "step_h": {
+            "default": 1,
+            "title": "Step H",
+            "type": "integer"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Filmdaten: frames x ny x nx Bytes, gzip über Content-Encoding",
+            "title": "Url"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ende der ersten Stunde des Films (UTC)",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source",
+          "resolution_km"
+        ],
+        "title": "FilmModelOut",
         "type": "object"
       },
       "ForecastResponse": {
@@ -1186,6 +1893,719 @@
         "title": "FramesResponse",
         "type": "object"
       },
+      "FreizeitResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "gassi": {
+            "$ref": "#/components/schemas/GassiHint"
+          },
+          "grill": {
+            "$ref": "#/components/schemas/GrillHint"
+          },
+          "laufen": {
+            "$ref": "#/components/schemas/LaufenHint"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "grill",
+          "laufen",
+          "gassi",
+          "attribution"
+        ],
+        "title": "FreizeitResponse",
+        "type": "object"
+      },
+      "GartenResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "giessen": {
+            "$ref": "#/components/schemas/GiessenHint"
+          },
+          "measured_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObservedStation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Station whose measurements feed the balance; null when none is near"
+          },
+          "muecken": {
+            "$ref": "#/components/schemas/MueckenHint"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "measured_at",
+          "giessen",
+          "muecken",
+          "attribution"
+        ],
+        "title": "GartenResponse",
+        "type": "object"
+      },
+      "GassiHint": {
+        "description": "Gassi: the driest hour of the morning, midday and evening walk.",
+        "properties": {
+          "paws": {
+            "anyOf": [
+              {
+                "enum": [
+                  "heiss",
+                  "salz"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Hot asphalt or road salt",
+            "title": "Paws"
+          },
+          "rain": {
+            "default": false,
+            "description": "Some hour of the walks is wet",
+            "title": "Rain",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "trocken",
+              "teils",
+              "nass",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "times": {
+            "description": "Start of the best hour per walk",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "title": "Times",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "GassiHint",
+        "type": "object"
+      },
+      "GesundheitResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "bio": {
+            "items": {
+              "$ref": "#/components/schemas/BioPeriod"
+            },
+            "title": "Bio",
+            "type": "array"
+          },
+          "bio_zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DWD Biowetter area of the point",
+            "title": "Bio Zone"
+          },
+          "notes": {
+            "description": "Sources that did not answer",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "pollen": {
+            "items": {
+              "$ref": "#/components/schemas/PollenKind"
+            },
+            "title": "Pollen",
+            "type": "array"
+          },
+          "pollen_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DWD Pollenflug-Teilgebiet of the point",
+            "title": "Pollen Region"
+          },
+          "uv": {
+            "description": "Today and the next days, from the newest DWD run",
+            "items": {
+              "$ref": "#/components/schemas/UvDay"
+            },
+            "title": "Uv",
+            "type": "array"
+          }
+        },
+        "required": [
+          "uv",
+          "pollen_region",
+          "pollen",
+          "bio_zone",
+          "bio",
+          "notes",
+          "attribution"
+        ],
+        "title": "GesundheitResponse",
+        "type": "object"
+      },
+      "GewitterResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "cape_level_24h": {
+            "enum": [
+              "keine",
+              "gering",
+              "mäßig",
+              "hoch",
+              "extrem"
+            ],
+            "title": "Cape Level 24H",
+            "type": "string"
+          },
+          "cape_max_24h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cape Max 24H"
+          },
+          "cape_peak_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cape Peak Time"
+          },
+          "cells": {
+            "description": "Thunderstorm cells within 100 km, nearest first",
+            "items": {
+              "$ref": "#/components/schemas/GewitterZelle"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "cells_time": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "KONRAD3D time of the cells",
+            "title": "Cells Time"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "hours": {
+            "description": "CAPE and LPI per hour, next 24 h (ICON-D2)",
+            "items": {
+              "$ref": "#/components/schemas/GewitterStep"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "lpi_max_24h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lpi Max 24H"
+          },
+          "model_run": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Run"
+          }
+        },
+        "required": [
+          "headline",
+          "cells",
+          "cape_level_24h",
+          "hours",
+          "attribution"
+        ],
+        "title": "GewitterResponse",
+        "type": "object"
+      },
+      "GewitterStep": {
+        "properties": {
+          "cape_jkg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "CAPE mixed layer, maximum in the box, J/kg",
+            "title": "Cape Jkg"
+          },
+          "lpi_jkg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lightning potential index, maximum of the hour in the box, J/kg",
+            "title": "Lpi Jkg"
+          },
+          "time": {
+            "description": "End of the hour",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "title": "GewitterStep",
+        "type": "object"
+      },
+      "GewitterZelle": {
+        "properties": {
+          "area_km2": {
+            "title": "Area Km2",
+            "type": "number"
+          },
+          "arrives_in_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the track reaches the place",
+            "title": "Arrives In Min"
+          },
+          "distance_km": {
+            "description": "Distance from the place to the cell's edge",
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "from_deg": {
+            "description": "Where the cell lies, seen from the place (0 = north)",
+            "title": "From Deg",
+            "type": "number"
+          },
+          "from_text": {
+            "description": "German compass word, e.g. 'Südwest'",
+            "title": "From Text",
+            "type": "string"
+          },
+          "gust": {
+            "title": "Gust",
+            "type": "boolean"
+          },
+          "hail": {
+            "title": "Hail",
+            "type": "boolean"
+          },
+          "heavy_rain": {
+            "title": "Heavy Rain",
+            "type": "boolean"
+          },
+          "lightning_per_5min": {
+            "description": "KONRAD3D lightning rate of the cell",
+            "title": "Lightning Per 5Min",
+            "type": "integer"
+          },
+          "max_gust_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Gust Kmh"
+          },
+          "moves_to_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Direction of travel (0 = north)",
+            "title": "Moves To Deg"
+          },
+          "moves_to_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moves To Text"
+          },
+          "severity": {
+            "description": "KONRAD3D severity 0-4",
+            "title": "Severity",
+            "type": "integer"
+          },
+          "speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Kmh"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "trend": {
+            "enum": [
+              "kommt näher",
+              "zieht weg",
+              "bleibt",
+              "über dir"
+            ],
+            "title": "Trend",
+            "type": "string"
+          }
+        },
+        "required": [
+          "distance_km",
+          "from_deg",
+          "from_text",
+          "lightning_per_5min",
+          "severity",
+          "hail",
+          "heavy_rain",
+          "gust",
+          "trend",
+          "area_km2",
+          "text"
+        ],
+        "title": "GewitterZelle",
+        "type": "object"
+      },
+      "GiessenHint": {
+        "description": "Gießbilanz: measured rain of 7 days minus ET0 (Hargreaves), then the next 48 h.",
+        "properties": {
+          "balance_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "rain_7d_mm minus et0_7d_mm",
+            "title": "Balance Mm"
+          },
+          "et0_7d_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Reference evapotranspiration, 7 days",
+            "title": "Et0 7D Mm"
+          },
+          "et0_next_48h_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Et0 Next 48H Mm"
+          },
+          "rain_7d_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rain 7D Mm"
+          },
+          "rain_next_48h_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rain Next 48H Mm"
+          },
+          "state": {
+            "enum": [
+              "giessen",
+              "regen_kommt",
+              "nicht_noetig",
+              "winterruhe",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "GiessenHint",
+        "type": "object"
+      },
+      "GlaskugelFact": {
+        "properties": {
+          "key": {
+            "enum": [
+              "mittel",
+              "sommertag",
+              "heisser_tag",
+              "frosttag",
+              "eistag",
+              "regen",
+              "sonne"
+            ],
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "description": "German, e.g. 'an 4 von 10 Tagen Sommertag (ab 25 °C)'",
+            "title": "Text",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "text",
+          "value"
+        ],
+        "title": "GlaskugelFact",
+        "type": "object"
+      },
+      "GlaskugelResponse": {
+        "description": "Usual weather on a later day (DWD 1991-2020). Never a forecast.",
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "climate_station": {
+            "$ref": "#/components/schemas/ClimateStation"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/GlaskugelFact"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "period": {
+            "title": "Period",
+            "type": "string"
+          },
+          "state": {
+            "description": "vorhersage: the day is within the forecast; neblig: no forecast yet",
+            "enum": [
+              "vorhersage",
+              "neblig"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station",
+          "climate_station",
+          "period",
+          "date",
+          "state",
+          "title",
+          "text",
+          "facts",
+          "attribution"
+        ],
+        "title": "GlaskugelResponse",
+        "type": "object"
+      },
+      "GrillHint": {
+        "description": "Grillwetter: the longest dry, mild, calm stretch from 16 to 22 Uhr.",
+        "properties": {
+          "end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "state": {
+            "enum": [
+              "gut",
+              "kurz",
+              "nein",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "GrillHint",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1235,8 +2655,58 @@
         "title": "Health",
         "type": "object"
       },
+      "HoehenStep": {
+        "properties": {
+          "snow_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Snowfall limit, m above sea level (only where the model sets one)",
+            "title": "Snow M"
+          },
+          "time": {
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "zero_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Freezing level, m above sea level",
+            "title": "Zero M"
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "title": "HoehenStep",
+        "type": "object"
+      },
       "Hour": {
         "properties": {
+          "abs_humidity_g_m3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Absolute humidity from T, Td",
+            "title": "Abs Humidity G M3"
+          },
           "cloud_high_pct": {
             "anyOf": [
               {
@@ -1324,8 +2794,20 @@
                 "type": "null"
               }
             ],
-            "description": "Wind chill / heat index / T",
+            "description": "Gefühlt im Schatten: wind chill / heat index / T",
             "title": "Feels Like C"
+          },
+          "feels_sun_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Gefühlt in der Sonne: feels_like_c plus the UTCI difference sun minus shade (Tmrt from Rad1h). Null at night or when the sun adds less than 0.5 K",
+            "title": "Feels Sun C"
           },
           "fog_prob_pct": {
             "anyOf": [
@@ -1353,6 +2835,23 @@
           "is_day": {
             "title": "Is Day",
             "type": "boolean"
+          },
+          "muggy": {
+            "anyOf": [
+              {
+                "enum": [
+                  "nein",
+                  "schwuel",
+                  "drueckend"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Schwüle: schwuel from 13.5 g/m³, drueckend from 17 g/m³",
+            "title": "Muggy"
           },
           "precip_duration_min": {
             "anyOf": [
@@ -1502,6 +3001,30 @@
             ],
             "title": "Temperature C"
           },
+          "thermal_stress": {
+            "anyOf": [
+              {
+                "enum": [
+                  "extreme_hitze",
+                  "sehr_starke_hitze",
+                  "starke_hitze",
+                  "maessige_hitze",
+                  "keine",
+                  "leichte_kaelte",
+                  "maessige_kaelte",
+                  "starke_kaelte",
+                  "sehr_starke_kaelte",
+                  "extreme_kaelte"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "UTCI assessment scale; from the sun value by day, else shade",
+            "title": "Thermal Stress"
+          },
           "thunder_prob_pct": {
             "anyOf": [
               {
@@ -1520,6 +3043,18 @@
             "title": "Time",
             "type": "string"
           },
+          "utci_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "UTCI in the shade (Tmrt = T), 10 m wind; null outside its range",
+            "title": "Utci C"
+          },
           "visibility_m": {
             "anyOf": [
               {
@@ -1530,6 +3065,18 @@
               }
             ],
             "title": "Visibility M"
+          },
+          "wbgt_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Wet bulb globe temperature in the sun (approximation), only from 20 °C",
+            "title": "Wbgt C"
           },
           "weather_code": {
             "anyOf": [
@@ -1617,6 +3164,352 @@
           "color"
         ],
         "title": "IntensityEntry",
+        "type": "object"
+      },
+      "KartenOrt": {
+        "properties": {
+          "condition": {
+            "description": "Symbol wie /v1/forecast (clear, rain, snow, …)",
+            "items": {
+              "type": "string"
+            },
+            "title": "Condition",
+            "type": "array"
+          },
+          "gust_kmh": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Gust Kmh",
+            "type": "array"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "precip_mm": {
+            "description": "mm je Stunde im Intervall, das zur Zeit endet (3-h-Modelle: Mittel)",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Precip Mm",
+            "type": "array"
+          },
+          "ref_elevation_m": {
+            "description": "Bezugshöhe (ICON-D2-Gelände); Modelltemperaturen sind darauf umgerechnet",
+            "title": "Ref Elevation M",
+            "type": "integer"
+          },
+          "state": {
+            "description": "Bundesland",
+            "title": "State",
+            "type": "string"
+          },
+          "temperature_c": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Temperature C",
+            "type": "array"
+          },
+          "wind_dir_deg": {
+            "description": "Richtung, aus der der Wind kommt",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Wind Dir Deg",
+            "type": "array"
+          },
+          "wind_kmh": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Wind Kmh",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "state",
+          "lat",
+          "lon",
+          "ref_elevation_m",
+          "temperature_c",
+          "gust_kmh",
+          "wind_kmh",
+          "wind_dir_deg",
+          "precip_mm",
+          "condition"
+        ],
+        "title": "KartenOrt",
+        "type": "object"
+      },
+      "KartenOrteResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "model": {
+            "description": "mosmix, icon_d2, icon_eu, ecmwf oder gfs",
+            "title": "Model",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "places": {
+            "items": {
+              "$ref": "#/components/schemas/KartenOrt"
+            },
+            "title": "Places",
+            "type": "array"
+          },
+          "run": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Modelllauf bzw. MOSMIX-Ausgabe (UTC)",
+            "title": "Run"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "step_h": {
+            "description": "Abstand der Zeiten in Stunden (1 oder 3)",
+            "title": "Step H",
+            "type": "integer"
+          },
+          "times": {
+            "description": "Gültige Zeiten (UTC); Listen je Ort gleich lang",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "title": "Times",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model",
+          "name",
+          "source",
+          "step_h",
+          "times",
+          "places",
+          "attribution"
+        ],
+        "title": "KartenOrteResponse",
+        "type": "object"
+      },
+      "KopfPart": {
+        "properties": {
+          "strong": {
+            "default": false,
+            "description": "Set in bold, e.g. '5 Minuten fürs Scheibekratzen'",
+            "title": "Strong",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "KopfPart",
+        "type": "object"
+      },
+      "KopfResponse": {
+        "description": "The helpers that are on, as one text for the head of the place page.\n\nA helper with nothing to do says nothing (listed in `quiet`). The client\nputs the hint of Mygge meldet in front, if any, and shows the parts in order.",
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "parts": {
+            "description": "Sentences in reading order, joined without separator",
+            "items": {
+              "$ref": "#/components/schemas/KopfPart"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "quiet": {
+            "description": "Helpers that are on but have nothing to do",
+            "items": {
+              "enum": [
+                "streu",
+                "scheibe",
+                "waesche",
+                "pflanzen",
+                "anziehen",
+                "grill",
+                "laufen",
+                "gassi",
+                "nebel",
+                "regenbogen"
+              ],
+              "type": "string"
+            },
+            "title": "Quiet",
+            "type": "array"
+          },
+          "said": {
+            "description": "Helpers that said something, in order",
+            "items": {
+              "enum": [
+                "streu",
+                "scheibe",
+                "waesche",
+                "pflanzen",
+                "anziehen",
+                "grill",
+                "laufen",
+                "gassi",
+                "nebel",
+                "regenbogen"
+              ],
+              "type": "string"
+            },
+            "title": "Said",
+            "type": "array"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          },
+          "text": {
+            "description": "The parts as plain text",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "station",
+          "parts",
+          "text",
+          "said",
+          "quiet",
+          "attribution"
+        ],
+        "title": "KopfResponse",
+        "type": "object"
+      },
+      "LaufenHint": {
+        "description": "Laufen: the best hour from 6 to 21 Uhr (dry, comfortable, light).",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Start of the best hour",
+            "title": "At"
+          },
+          "feels_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feels C"
+          },
+          "state": {
+            "enum": [
+              "gut",
+              "maessig",
+              "nass",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "LaufenHint",
         "type": "object"
       },
       "LegendResponse": {
@@ -2329,6 +4222,21 @@
             "title": "Temperature C",
             "type": "array"
           },
+          "wind_dir_deg": {
+            "description": "Wind direction in degrees (where it blows from, 0 = north); with step_hours > 1 the direction of the block's windiest hour",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Wind Dir Deg",
+            "type": "array"
+          },
           "wind_kmh": {
             "items": {
               "anyOf": [
@@ -2353,6 +4261,111 @@
           "condition"
         ],
         "title": "ModelSeries",
+        "type": "object"
+      },
+      "ModellwerteResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "boden": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodenNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "box_deg": {
+            "description": "Values are per box of this size in degrees",
+            "title": "Box Deg",
+            "type": "number"
+          },
+          "cape_level_24h": {
+            "enum": [
+              "keine",
+              "gering",
+              "mäßig",
+              "hoch",
+              "extrem"
+            ],
+            "title": "Cape Level 24H",
+            "type": "string"
+          },
+          "cape_max_24h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cape Max 24H"
+          },
+          "gewitter": {
+            "description": "From now, hourly, to +48 h",
+            "items": {
+              "$ref": "#/components/schemas/GewitterStep"
+            },
+            "title": "Gewitter",
+            "type": "array"
+          },
+          "hoehen": {
+            "description": "From the step before now, 3-hourly, to +48 h",
+            "items": {
+              "$ref": "#/components/schemas/HoehenStep"
+            },
+            "title": "Hoehen",
+            "type": "array"
+          },
+          "lpi_max_24h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lpi Max 24H"
+          },
+          "model": {
+            "description": "'ICON-D2'",
+            "title": "Model",
+            "type": "string"
+          },
+          "run": {
+            "format": "date-time",
+            "title": "Run",
+            "type": "string"
+          },
+          "snow_min_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lowest snowfall limit in the next 24 h",
+            "title": "Snow Min M"
+          }
+        },
+        "required": [
+          "model",
+          "run",
+          "box_deg",
+          "hoehen",
+          "gewitter",
+          "cape_level_24h",
+          "attribution"
+        ],
+        "title": "ModellwerteResponse",
         "type": "object"
       },
       "ModelsResponse": {
@@ -2443,6 +4456,330 @@
           "attribution"
         ],
         "title": "ModelsResponse",
+        "type": "object"
+      },
+      "MueckenHint": {
+        "description": "Mücken-Index for this (or, after 22 Uhr, tomorrow's) evening 18-22 Uhr. Estimate.",
+        "properties": {
+          "level": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Level",
+            "type": "integer"
+          },
+          "rain_14d_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Measured, nearest station",
+            "title": "Rain 14D Mm"
+          },
+          "rel_humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Humidity Pct"
+          },
+          "state": {
+            "enum": [
+              "keine",
+              "wenige",
+              "maessig",
+              "viele",
+              "sehr_viele",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "wind_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wind Kmh"
+          }
+        },
+        "required": [
+          "level",
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "MueckenHint",
+        "type": "object"
+      },
+      "NaturResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "nebel": {
+            "$ref": "#/components/schemas/NebelHint"
+          },
+          "regenbogen": {
+            "$ref": "#/components/schemas/RegenbogenHint"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "nebel",
+          "regenbogen",
+          "attribution"
+        ],
+        "title": "NaturResponse",
+        "type": "object"
+      },
+      "NearbyStation": {
+        "properties": {
+          "distance_km": {
+            "description": "Great-circle distance from the requested point",
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "elevation_m": {
+            "title": "Elevation M",
+            "type": "number"
+          },
+          "id": {
+            "description": "MOSMIX station id, e.g. '10865' or 'P0036'",
+            "title": "Id",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "measurement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StationMeasurement"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null = no measurement from this station in the last 3 hours (most MOSMIX points have no observing station behind them)"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lon",
+          "elevation_m",
+          "distance_km"
+        ],
+        "title": "NearbyStation",
+        "type": "object"
+      },
+      "NebelHint": {
+        "description": "Morgennebel: fog between 5 and 10 Uhr (today, after 10 Uhr tomorrow).",
+        "properties": {
+          "end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "min_visibility_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Visibility M"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "state": {
+            "enum": [
+              "dicht",
+              "nebel",
+              "frei",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "NebelHint",
+        "type": "object"
+      },
+      "NormalDayOut": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "delta_k": {
+            "title": "Delta K",
+            "type": "number"
+          },
+          "mean_c": {
+            "description": "Forecast daily mean (mean of the hours)",
+            "title": "Mean C",
+            "type": "number"
+          },
+          "normal_c": {
+            "description": "Normal daily mean 1991-2020 at the forecast station's height",
+            "title": "Normal C",
+            "type": "number"
+          },
+          "state": {
+            "enum": [
+              "sehr_kalt",
+              "kalt",
+              "kuehler",
+              "normal",
+              "waermer",
+              "warm",
+              "sehr_warm"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "description": "German sentence, e.g. 'Heute ist es etwas wärmer als üblich …'",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "mean_c",
+          "normal_c",
+          "delta_k",
+          "state",
+          "text"
+        ],
+        "title": "NormalDayOut",
+        "type": "object"
+      },
+      "NormalResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "climate_station": {
+            "$ref": "#/components/schemas/ClimateStation"
+          },
+          "days": {
+            "description": "Days with at least 20 forecast hours, from today",
+            "items": {
+              "$ref": "#/components/schemas/NormalDayOut"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "period": {
+            "description": "Reference period, '1991–2020'",
+            "title": "Period",
+            "type": "string"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Today's sentence, if today has enough hours",
+            "title": "Text"
+          }
+        },
+        "required": [
+          "station",
+          "climate_station",
+          "period",
+          "days",
+          "attribution"
+        ],
+        "title": "NormalResponse",
         "type": "object"
       },
       "Notice": {
@@ -2844,6 +5181,291 @@
         "title": "Nowcast",
         "type": "object"
       },
+      "ObservedStation": {
+        "properties": {
+          "distance_km": {
+            "title": "Distance Km",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "distance_km"
+        ],
+        "title": "ObservedStation",
+        "type": "object"
+      },
+      "OrtsfilmResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "box_deg": {
+            "description": "Values are per box of this size in degrees",
+            "title": "Box Deg",
+            "type": "number"
+          },
+          "ch": {
+            "description": "High cloud cover, %",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ch",
+            "type": "array"
+          },
+          "cl": {
+            "description": "Low cloud cover, %",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Cl",
+            "type": "array"
+          },
+          "cm": {
+            "description": "Mid cloud cover, %",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Cm",
+            "type": "array"
+          },
+          "h0": {
+            "description": "Freezing level, m above sea level",
+            "items": {
+              "type": "integer"
+            },
+            "title": "H0",
+            "type": "array"
+          },
+          "model": {
+            "description": "'ICON-EU'",
+            "title": "Model",
+            "type": "string"
+          },
+          "rr": {
+            "description": "Precipitation, mm per hour, mean of the 3 h before",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Rr",
+            "type": "array"
+          },
+          "run": {
+            "format": "date-time",
+            "title": "Run",
+            "type": "string"
+          },
+          "sn": {
+            "description": "Snow part of rr (water equivalent), mm per hour",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Sn",
+            "type": "array"
+          },
+          "sun": {
+            "description": "Estimated sunshine minutes in the 3 h before (from ASWDIR_S)",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Sun",
+            "type": "array"
+          },
+          "t": {
+            "description": "Air temperature 2 m, °C",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "T",
+            "type": "array"
+          },
+          "td": {
+            "description": "Dew point 2 m, °C",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Td",
+            "type": "array"
+          },
+          "tg": {
+            "description": "Ground surface temperature (ICON T_G), °C",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Tg",
+            "type": "array"
+          },
+          "times": {
+            "description": "3-hourly steps from the last step before now, up to 25",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "title": "Times",
+            "type": "array"
+          },
+          "wd": {
+            "description": "Wind direction 10 m (from), degrees",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Wd",
+            "type": "array"
+          },
+          "ws": {
+            "description": "Wind speed 10 m, km/h",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ws",
+            "type": "array"
+          },
+          "ww": {
+            "description": "45 = fog in most of the box, 95 = thunderstorm, else 0",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ww",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model",
+          "run",
+          "box_deg",
+          "times",
+          "t",
+          "td",
+          "tg",
+          "rr",
+          "sn",
+          "cl",
+          "cm",
+          "ch",
+          "ws",
+          "wd",
+          "h0",
+          "ww",
+          "sun",
+          "attribution"
+        ],
+        "title": "OrtsfilmResponse",
+        "type": "object"
+      },
+      "PflanzenHint": {
+        "description": "Pflanzen draußen: frost in the coming night (or the rest of this morning).",
+        "properties": {
+          "coldest_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "End of the coldest hour",
+            "title": "Coldest At"
+          },
+          "min_air_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Air C"
+          },
+          "min_ground_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lowest temperature 5 cm above ground",
+            "title": "Min Ground C"
+          },
+          "state": {
+            "enum": [
+              "streng",
+              "frost",
+              "bodenfrost",
+              "kuehl",
+              "frei",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "description": "German sentence, e.g. 'Frost heute Nacht bis −3 °C: …'",
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "PflanzenHint",
+        "type": "object"
+      },
       "PlaceCurrent": {
         "properties": {
           "condition": {
@@ -3156,6 +5778,79 @@
         "title": "PointFrame",
         "type": "object"
       },
+      "PollenDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "0 keine, 1 keine-gering, 2 gering … 6 hoch (DWD 0, 0-1 … 3)",
+            "title": "Level"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "title": "PollenDay",
+        "type": "object"
+      },
+      "PollenKind": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/PollenDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "Hasel",
+              "Erle",
+              "Esche",
+              "Birke",
+              "Graeser",
+              "Roggen",
+              "Beifuss",
+              "Ambrosia"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "days"
+        ],
+        "title": "PollenKind",
+        "type": "object"
+      },
       "PrecipOutlook": {
         "description": "The precipitation sentence, built once on the server for every client.\n\nRadar for now and the next ~2 h, MOSMIX hours after that; the kind always\nfrom ww of the hour (hours[].precip_type). Times are UTC; `text` uses\nEurope/Berlin and is valid at fetch time. Clients that show it later should\nrebuild the minutes from `at`.",
         "properties": {
@@ -3377,7 +6072,7 @@
                 "type": "null"
               }
             ],
-            "description": "Streu-Wecker (Paket 7): local wake time in 5-minute steps, e.g. '06:30'. Required with kind 'streu', stored only then. The push comes at this time when gritting is needed between waking and two hours later",
+            "description": "Streu-Wecker (Paket 7): local time of the hint in 5-minute steps, chosen by the user, e.g. '06:30' or '20:00'. Required with kind 'streu', stored only then. Morning hint: covers the time until an hour after max(hint + 60 min, 07:00). From 17:00 on it is an evening hint for the night and the next morning until 08:00",
             "title": "Wake"
           }
         },
@@ -3392,6 +6087,22 @@
       },
       "PushSubscriptionIn": {
         "properties": {
+          "apns_env": {
+            "anyOf": [
+              {
+                "enum": [
+                  "sandbox",
+                  "production"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "iOS only: APNs environment of the token. 'sandbox' for builds run from Xcode (aps-environment development), 'production' for TestFlight and App Store. Omitted: the server learns it from Apple's first answer.",
+            "title": "Apns Env"
+          },
           "keys": {
             "anyOf": [
               {
@@ -3641,6 +6352,248 @@
         "title": "RainBox",
         "type": "object"
       },
+      "RegenbogenHint": {
+        "description": "Regenbogen-Chance: low sun and rain showers in the same or a neighbouring hour.",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Start of the best hour",
+            "title": "At"
+          },
+          "look": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Westen",
+                  "Norden",
+                  "Osten"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where to look",
+            "title": "Look"
+          },
+          "state": {
+            "enum": [
+              "gut",
+              "moeglich",
+              "nein",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "RegenbogenHint",
+        "type": "object"
+      },
+      "RoadStationOut": {
+        "description": "Eine Glättemeldeanlage mit ihrer neuesten Meldung.",
+        "properties": {
+          "air_temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Air Temp C"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Straßenzustand, DWD-Codetabelle 0 20 241: 0 trocken, 1 feucht, 2 nass, 3 Reif, 4 Schnee, 5 Eis, 6 Glatteis, 7 nicht trocken; null = keine Angabe",
+            "title": "Condition"
+          },
+          "condition_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition Label"
+          },
+          "dewpoint_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dewpoint C"
+          },
+          "height_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height M"
+          },
+          "id": {
+            "description": "Kennung der Anlage (shortStationName)",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "Kurzer Text zur Einstufung",
+            "title": "Label",
+            "type": "string"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "level": {
+            "description": "Einstufung von Mygge: glatt = Anlage meldet Reif/Schnee/Eis/Glatteis; gefahr = Belag ≤ 0 °C und feucht/nass oder Taupunkt über Belag; achtung = Belag ≤ 0 °C trocken oder ≤ 2 °C und nass",
+            "enum": [
+              "ok",
+              "achtung",
+              "gefahr",
+              "glatt",
+              "unbekannt"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "road": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Straße laut Anlage, oft leer",
+            "title": "Road"
+          },
+          "road_temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Belagstemperatur, erster Fahrbahnsensor",
+            "title": "Road Temp C"
+          },
+          "time": {
+            "description": "Messzeit (UTC)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "lat",
+          "lon",
+          "time",
+          "road_temp_c",
+          "condition",
+          "level",
+          "label"
+        ],
+        "title": "RoadStationOut",
+        "type": "object"
+      },
+      "RoadWeatherResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Anlagen je Stufe",
+            "title": "Counts",
+            "type": "object"
+          },
+          "measured_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Neueste Messzeit aller Anlagen (UTC)",
+            "title": "Measured At"
+          },
+          "stations": {
+            "items": {
+              "$ref": "#/components/schemas/RoadStationOut"
+            },
+            "title": "Stations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "measured_at",
+          "counts",
+          "stations",
+          "attribution"
+        ],
+        "title": "RoadWeatherResponse",
+        "type": "object"
+      },
       "Runs": {
         "description": "Issue times of the MOSMIX runs the answer was built from.",
         "properties": {
@@ -3702,6 +6655,154 @@
           "rate"
         ],
         "title": "Score",
+        "type": "object"
+      },
+      "SolarDayOut": {
+        "properties": {
+          "best_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best End"
+          },
+          "best_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Start of the best 3-hour window",
+            "title": "Best Start"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "good_hours": {
+            "description": "Hours with at least half the inverter limit",
+            "title": "Good Hours",
+            "type": "integer"
+          },
+          "kwh": {
+            "title": "Kwh",
+            "type": "number"
+          },
+          "peak_w": {
+            "title": "Peak W",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "kwh",
+          "peak_w",
+          "good_hours",
+          "text"
+        ],
+        "title": "SolarDayOut",
+        "type": "object"
+      },
+      "SolarHourOut": {
+        "properties": {
+          "time": {
+            "description": "End of the hour",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "watts": {
+            "description": "Mean AC power in that hour (W), so also Wh",
+            "title": "Watts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "time",
+          "watts"
+        ],
+        "title": "SolarHourOut",
+        "type": "object"
+      },
+      "SolarResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "days": {
+            "description": "Today and tomorrow (complete days only)",
+            "items": {
+              "$ref": "#/components/schemas/SolarDayOut"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "hours": {
+            "items": {
+              "$ref": "#/components/schemas/SolarHourOut"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/SolarSettings"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "settings",
+          "hours",
+          "days",
+          "attribution"
+        ],
+        "title": "SolarResponse",
+        "type": "object"
+      },
+      "SolarSettings": {
+        "properties": {
+          "facing": {
+            "description": "Module azimuth, 180 = south",
+            "title": "Facing",
+            "type": "number"
+          },
+          "kwp": {
+            "title": "Kwp",
+            "type": "number"
+          },
+          "limit_w": {
+            "title": "Limit W",
+            "type": "number"
+          },
+          "tilt": {
+            "title": "Tilt",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kwp",
+          "tilt",
+          "facing",
+          "limit_w"
+        ],
+        "title": "SolarSettings",
         "type": "object"
       },
       "Source": {
@@ -3799,8 +6900,99 @@
         "title": "Station",
         "type": "object"
       },
+      "StationMeasurement": {
+        "description": "The newest hourly measurement of a station (DWD weather_reports/poi).",
+        "properties": {
+          "cloud_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cloud Pct"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "enum": [
+                  "clear",
+                  "partly_cloudy",
+                  "cloudy",
+                  "fog",
+                  "drizzle",
+                  "showers",
+                  "rain",
+                  "snow_showers",
+                  "sleet",
+                  "snow",
+                  "heavy_rain",
+                  "freezing_rain",
+                  "hail",
+                  "thunderstorm"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Symbol from DWD's present weather, for codes 1-4 from the cloud cover; null if the station reported neither",
+            "title": "Condition"
+          },
+          "is_day": {
+            "title": "Is Day",
+            "type": "boolean"
+          },
+          "temperature_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature C"
+          },
+          "time": {
+            "description": "When it was measured (UTC, full hour)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "weather_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "DWD present_weather code 1-31 as reported (not WMO ww)",
+            "title": "Weather Code"
+          }
+        },
+        "required": [
+          "time",
+          "temperature_c",
+          "condition",
+          "weather_code",
+          "cloud_pct",
+          "is_day"
+        ],
+        "title": "StationMeasurement",
+        "type": "object"
+      },
       "StationsResponse": {
         "properties": {
+          "measurements_attribution": {
+            "title": "Measurements Attribution",
+            "type": "string"
+          },
           "product": {
             "enum": [
               "MOSMIX_S",
@@ -3823,7 +7015,7 @@
           },
           "stations": {
             "items": {
-              "$ref": "#/components/schemas/Station"
+              "$ref": "#/components/schemas/NearbyStation"
             },
             "title": "Stations",
             "type": "array"
@@ -3832,7 +7024,8 @@
         "required": [
           "stations",
           "run_issued",
-          "product"
+          "product",
+          "measurements_attribution"
         ],
         "title": "StationsResponse",
         "type": "object"
@@ -3909,6 +7102,61 @@
         "title": "TypeEntry",
         "type": "object"
       },
+      "UvDay": {
+        "properties": {
+          "category": {
+            "enum": [
+              "niedrig",
+              "maessig",
+              "hoch",
+              "sehr_hoch",
+              "extrem"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "max_hour_utc": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Hour of the maximum (DWD UVI_MAX_H); UTC is an assumption",
+            "title": "Max Hour Utc"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "uv_index": {
+            "description": "uv_max rounded, as the WHO scale is read",
+            "title": "Uv Index",
+            "type": "integer"
+          },
+          "uv_max": {
+            "description": "Daily maximum UV index with clouds (DWD UVI_MAX_CL)",
+            "title": "Uv Max",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "uv_max",
+          "uv_index",
+          "category",
+          "text"
+        ],
+        "title": "UvDay",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -3947,6 +7195,227 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "WaescheDay": {
+        "description": "Drying verdict for one local day, hanging-out hours 8 to 20 Uhr.",
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "frost": {
+            "default": false,
+            "description": "Best window mostly frozen: dries slowly",
+            "title": "Frost",
+            "type": "boolean"
+          },
+          "hours": {
+            "items": {
+              "$ref": "#/components/schemas/WaescheHour"
+            },
+            "title": "Hours",
+            "type": "array"
+          },
+          "label": {
+            "enum": [
+              "heute",
+              "morgen"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "rain_after": {
+            "default": false,
+            "description": "Rain possible within 2 h after the window",
+            "title": "Rain After",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "regen",
+                  "schnee",
+                  "nebel",
+                  "sturm",
+                  "feucht"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "state": {
+            "enum": [
+              "gut",
+              "maessig",
+              "drinnen",
+              "vorbei",
+              "unklar"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "text": {
+            "description": "German sentence, e.g. 'Heute 11 bis 15 Uhr gut ...'",
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window End"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Start of the best drying window",
+            "title": "Window Start"
+          },
+          "windows": {
+            "description": "Up to two drying windows in time order",
+            "items": {
+              "$ref": "#/components/schemas/WaescheWindow"
+            },
+            "title": "Windows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "state",
+          "title",
+          "text"
+        ],
+        "title": "WaescheDay",
+        "type": "object"
+      },
+      "WaescheHour": {
+        "properties": {
+          "frozen": {
+            "default": false,
+            "description": "Wet laundry freezes, dries by sublimation",
+            "title": "Frozen",
+            "type": "boolean"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Drying points 0-5, None when blocked",
+            "title": "Points"
+          },
+          "rating": {
+            "enum": [
+              "gut",
+              "maessig",
+              "schlecht",
+              "nass",
+              "nebel",
+              "sturm",
+              "unklar"
+            ],
+            "title": "Rating",
+            "type": "string"
+          },
+          "time": {
+            "description": "End of the hour (MOSMIX)",
+            "format": "date-time",
+            "title": "Time",
+            "type": "string"
+          },
+          "vpd_hpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Vapour pressure deficit in hPa (over ice when frozen)",
+            "title": "Vpd Hpa"
+          }
+        },
+        "required": [
+          "time",
+          "rating"
+        ],
+        "title": "WaescheHour",
+        "type": "object"
+      },
+      "WaescheResponse": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/WaescheDay"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "station": {
+            "$ref": "#/components/schemas/Station"
+          }
+        },
+        "required": [
+          "station",
+          "days",
+          "attribution"
+        ],
+        "title": "WaescheResponse",
+        "type": "object"
+      },
+      "WaescheWindow": {
+        "properties": {
+          "end": {
+            "format": "date-time",
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "format": "date-time",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "WaescheWindow",
         "type": "object"
       },
       "WarningItem": {
@@ -4239,10 +7708,673 @@
         ]
       }
     },
+    "/v1/alltag/extras": {
+      "get": {
+        "description": "Weitere Alltagshelfer (P11 Stufe 2): Pflanzen draußen und Was ziehe ich an.",
+        "operationId": "get_extras_v1_alltag_extras_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtrasResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Extras",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/freizeit": {
+      "get": {
+        "description": "Freizeit-Fenster (P11 Stufe 3): Grillwetter, beste Laufzeit, Gassi-Zeiten.",
+        "operationId": "get_freizeit_v1_alltag_freizeit_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FreizeitResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Freizeit",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/garten": {
+      "get": {
+        "description": "Gießen (7-day rain minus ET0, next 48 h rain) and Mücken this evening.",
+        "operationId": "get_garten_v1_alltag_garten_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GartenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Garten",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/kopf": {
+      "get": {
+        "description": "Kopf Variante A, Zustand 3: the helpers that are on as one text for the\nhead. Same rules as /v1/alltag, /v1/alltag/waesche and /v1/alltag/extras,\nfrom one read of the hours.",
+        "operationId": "get_kopf_v1_alltag_kopf_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Helpers that are on, comma-separated: streu,scheibe,waesche,pflanzen,anziehen,grill,laufen,gassi,nebel,regenbogen",
+            "in": "query",
+            "name": "helpers",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Helpers that are on, comma-separated: streu,scheibe,waesche,pflanzen,anziehen,grill,laufen,gassi,nebel,regenbogen",
+              "maxLength": 80,
+              "title": "Helpers",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Local wake time, 5-minute steps",
+            "in": "query",
+            "name": "wake",
+            "required": false,
+            "schema": {
+              "default": "06:30",
+              "description": "Local wake time, 5-minute steps",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Wake",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Local departure time",
+            "in": "query",
+            "name": "depart",
+            "required": false,
+            "schema": {
+              "default": "07:30",
+              "description": "Local departure time",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][05]$",
+              "title": "Depart",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KopfResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Kopf",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/natur": {
+      "get": {
+        "description": "Naturereignisse (P11-13): Morgennebel und Regenbogen-Chance.",
+        "operationId": "get_natur_v1_alltag_natur_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NaturResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Natur",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/solar": {
+      "get": {
+        "description": "Hourly AC power for today and tomorrow, daily kWh and the best 3-hour window.",
+        "operationId": "get_solar_v1_alltag_solar_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Module peak power in kWp",
+            "in": "query",
+            "name": "kwp",
+            "required": false,
+            "schema": {
+              "default": 0.9,
+              "description": "Module peak power in kWp",
+              "exclusiveMinimum": 0,
+              "maximum": 3,
+              "title": "Kwp",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Module tilt; 90 = vertical (railing)",
+            "in": "query",
+            "name": "tilt",
+            "required": false,
+            "schema": {
+              "default": 35,
+              "description": "Module tilt; 90 = vertical (railing)",
+              "maximum": 90,
+              "minimum": 0,
+              "title": "Tilt",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Module azimuth, 180 = south",
+            "in": "query",
+            "name": "facing",
+            "required": false,
+            "schema": {
+              "default": 180,
+              "description": "Module azimuth, 180 = south",
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "title": "Facing",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Inverter AC limit in W",
+            "in": "query",
+            "name": "limit_w",
+            "required": false,
+            "schema": {
+              "default": 800,
+              "description": "Inverter AC limit in W",
+              "exclusiveMinimum": 0,
+              "maximum": 3000,
+              "title": "Limit W",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolarResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Solar",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
+    "/v1/alltag/waesche": {
+      "get": {
+        "description": "Wäsche-Index (P11): best window to dry laundry outside, today and tomorrow.",
+        "operationId": "get_waesche_v1_alltag_waesche_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WaescheResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Waesche",
+        "tags": [
+          "alltag"
+        ]
+      }
+    },
     "/v1/ask": {
       "get": {
-        "description": "The questions Mygge answers, grouped as the client lists them.",
+        "description": "The questions Mygge offers now, grouped as the client lists them.\n\nSeason and, with a place, the forecast decide which questions are listed\n(app/ask/context.py) and which two are suggested. Every id of the full\ncatalogue still answers at /v1/ask/{id}.",
         "operationId": "catalog_v1_ask_get",
+        "parameters": [
+          {
+            "description": "With lon: context from the place",
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "With lon: context from the place",
+              "title": "Lat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -4253,6 +8385,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "summary": "Catalog",
@@ -4382,6 +8524,88 @@
         ]
       }
     },
+    "/v1/calendar.ics": {
+      "get": {
+        "description": "Rain windows of the next 48 hours and day summaries for 7 days.",
+        "operationId": "get_calendar_v1_calendar_ics_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Place name for the calendar title",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Place name for the calendar title",
+              "maxLength": 60,
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/calendar": {}
+            },
+            "description": "iCalendar feed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Calendar",
+        "tags": [
+          "kalender"
+        ]
+      }
+    },
     "/v1/current": {
       "post": {
         "description": "Now, today's high/low and the nowcast for up to 20 places in one call (Orte list).",
@@ -4424,6 +8648,69 @@
         ]
       }
     },
+    "/v1/druck3d": {
+      "get": {
+        "operationId": "druck3d_v1_druck3d_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {}
+            },
+            "description": "Successful Response"
+          },
+          "304": {
+            "description": "unverändert"
+          }
+        },
+        "summary": "Daten der 3D-Wetterkarte (immer gzip-gepacktes JSON)",
+        "tags": [
+          "druck3d"
+        ]
+      }
+    },
+    "/v1/fahrt": {
+      "get": {
+        "description": "Neuester Lauf der Fahrtwetter-Felder, Gitter und Kodierung.\n\nZelle eines Punkts: Kartenpixel x = (lon + 180) / 360 * 256 * 2^zoom - x0, y entsprechend\nin Web-Mercator minus y0; Spalte = floor(x / cell), Zeile = floor(y / cell). Stunde i gilt für\ndas Intervall, das bei valid_from + i Stunden endet.",
+        "operationId": "fahrt_info_v1_fahrt_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrtResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Fahrt Info",
+        "tags": [
+          "fahrt"
+        ]
+      }
+    },
+    "/v1/fahrt/daten": {
+      "get": {
+        "description": "Bytes des neuesten Laufs (~0,8 MB gzip, ~5 MB entpackt), Aufbau siehe /v1/fahrt.\n\nDer Query-Parameter `run` aus der `url` macht die Adresse je Lauf eindeutig, damit Geräte\nund Zwischenspeicher sie lange behalten dürfen.",
+        "operationId": "fahrt_daten_v1_fahrt_daten_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Noch kein Lauf geladen"
+          }
+        },
+        "summary": "Fahrt Daten",
+        "tags": [
+          "fahrt"
+        ]
+      }
+    },
     "/v1/feedback": {
       "post": {
         "description": "One 'Stimmt nicht' press for a forecast hour at a station.",
@@ -4463,6 +8750,71 @@
         "summary": "Feedback",
         "tags": [
           "accuracy"
+        ]
+      }
+    },
+    "/v1/film": {
+      "get": {
+        "operationId": "film_list_v1_film_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilmListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Film List",
+        "tags": [
+          "film"
+        ]
+      }
+    },
+    "/v1/film/{model}": {
+      "get": {
+        "description": "Alle Stunden des neuesten Laufs: frames x ny x nx Bytes (Zeile 0 im Norden), danach\nmotion_steps x my x mx x 2 int8 (Zugrichtung dx, dy in motion_unit_px Kartenpixeln je Stunde).\n\nDer Query-Parameter `run` aus der `url` in /v1/film macht die Adresse je Lauf eindeutig,\ndamit Browser und Zwischenspeicher sie lange behalten dürfen.",
+        "operationId": "film_data_v1_film__model__get",
+        "parameters": [
+          {
+            "description": "Modell-ID aus /v1/film",
+            "in": "path",
+            "name": "model",
+            "required": true,
+            "schema": {
+              "description": "Modell-ID aus /v1/film",
+              "title": "Model",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {}
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Modell unbekannt oder noch kein Lauf"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Film Data",
+        "tags": [
+          "film"
         ]
       }
     },
@@ -4563,6 +8915,252 @@
         ]
       }
     },
+    "/v1/gesundheit": {
+      "get": {
+        "description": "UV maximum per day at the point, pollen and Biowetter of the DWD area around it.",
+        "operationId": "gesundheit_v1_gesundheit_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GesundheitResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Gesundheit",
+        "tags": [
+          "gesundheit"
+        ]
+      }
+    },
+    "/v1/gewitter": {
+      "get": {
+        "operationId": "gewitter_v1_gewitter_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GewitterResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Gewitterzellen in der Nähe (KONRAD3D) und Gewitterenergie (ICON-D2) am Ort",
+        "tags": [
+          "gewitter"
+        ]
+      }
+    },
+    "/v1/glaskugel": {
+      "get": {
+        "description": "Glaskugel (P12-4/5): usual weather on a day beyond the forecast, never a forecast.",
+        "operationId": "get_glaskugel_v1_glaskugel_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Local date, YYYY-MM-DD, after today",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "description": "Local date, YYYY-MM-DD, after today",
+              "format": "date",
+              "title": "Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlaskugelResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Glaskugel",
+        "tags": [
+          "klima"
+        ]
+      }
+    },
+    "/v1/karte/orte": {
+      "get": {
+        "description": "Werte an allen 166 Orten der Deutschland-Karte für ein Modell, in einem Abruf.\n\nSpart je Kartenansicht 22-166 Einzelabrufe von /v1/forecast (Limit 120 je Minute).\nModellwerte stammen aus dem neuesten Filmlauf; Temperaturen auf die Bezugshöhe des Ortes\numgerechnet (0,65 K je 100 m).",
+        "operationId": "karten_orte_v1_karte_orte_get",
+        "parameters": [
+          {
+            "description": "mosmix, icon_d2, icon_eu, ecmwf oder gfs",
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "default": "mosmix",
+              "description": "mosmix, icon_d2, icon_eu, ecmwf oder gfs",
+              "title": "Model",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KartenOrteResponse"
+                }
+              }
+            },
+            "description": "JSON, gzip über Content-Encoding"
+          },
+          "404": {
+            "description": "Modell unbekannt oder noch kein Lauf"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Karten Orte",
+        "tags": [
+          "film",
+          "film"
+        ]
+      }
+    },
     "/v1/mix": {
       "get": {
         "description": "Modell Mygge: weighted mix, 10-90 % band and model agreement, 240 h and 10 days.",
@@ -4645,6 +9243,61 @@
         "summary": "Mix",
         "tags": [
           "models"
+        ]
+      }
+    },
+    "/v1/modellwerte": {
+      "get": {
+        "operationId": "modellwerte_v1_modellwerte_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModellwerteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Boden, Nullgrad-/Schneefallgrenze und Gewitterenergie (ICON-D2) am Ort",
+        "tags": [
+          "modellwerte"
         ]
       }
     },
@@ -4745,6 +9398,79 @@
         ]
       }
     },
+    "/v1/normal": {
+      "get": {
+        "description": "Is today (and are the next days) warmer or colder than usual?",
+        "operationId": "get_normal_v1_normal_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "station",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NormalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Normal",
+        "tags": [
+          "klima"
+        ]
+      }
+    },
     "/v1/notices": {
       "get": {
         "description": "Mygge meldet: hints for the next hours, official DWD warnings first.",
@@ -4825,6 +9551,61 @@
         "summary": "Get Notices",
         "tags": [
           "notices"
+        ]
+      }
+    },
+    "/v1/ortsfilm": {
+      "get": {
+        "operationId": "ortsfilm_v1_ortsfilm_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "schema": {
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "schema": {
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrtsfilmResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ortsfilm: 3 Tage ICON-EU am Ort (Temperatur, Taupunkt, Wolken, Boden, Sonne)",
+        "tags": [
+          "ortsfilm"
         ]
       }
     },
@@ -5275,7 +10056,7 @@
     },
     "/v1/stations/nearest": {
       "get": {
-        "description": "The closest MOSMIX stations with distance and elevation, nearest first (Station sheet).",
+        "description": "The closest MOSMIX stations with distance, elevation and the newest measurement.",
         "operationId": "nearest_stations_v1_stations_nearest_get",
         "parameters": [
           {
@@ -5331,6 +10112,18 @@
               "description": "Drop stations further away",
               "title": "Max Km"
             }
+          },
+          {
+            "description": "Only stations with a measurement in the last 3 hours (map card); without max_km at most 100 km away",
+            "in": "query",
+            "name": "measured_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only stations with a measurement in the last 3 hours (map card); without max_km at most 100 km away",
+              "title": "Measured Only",
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -5358,6 +10151,31 @@
         "summary": "Nearest Stations",
         "tags": [
           "forecast"
+        ]
+      }
+    },
+    "/v1/strassenwetter": {
+      "get": {
+        "description": "Alle Glättemeldeanlagen (~1.400) mit der neuesten Meldung, nach Breite sortiert.\n\ngzip ~45 kB, neu alle 15 Minuten. `level` ist eine Faustregel von Mygge, keine amtliche\nWarnung. Messzeit steht je Anlage in `time` und gesamt in `measured_at` (Header\nX-Measured-At): die App zeigt ältere Stände als veraltet.",
+        "operationId": "strassenwetter_v1_strassenwetter_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadWeatherResponse"
+                }
+              }
+            },
+            "description": "JSON, gzip über Content-Encoding"
+          },
+          "404": {
+            "description": "Noch kein Stand geladen"
+          }
+        },
+        "summary": "Strassenwetter",
+        "tags": [
+          "strasse"
         ]
       }
     },
