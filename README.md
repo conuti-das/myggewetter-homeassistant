@@ -59,7 +59,7 @@ Namen gibt es auf Deutsch und Englisch, mit englischer Oberfläche heißen die E
 
 ## Installation
 
-Voraussetzung: Home Assistant 2025.6 oder neuer (getestet mit 2026.10). Das eigene Mygge-Logo in der
+Voraussetzung: Home Assistant 2025.6 oder neuer (getestet mit 2026.10 und 2026.12). Das eigene Mygge-Logo in der
 Integrationsliste zeigt Home Assistant ab 2026.3.
 
 ### Über HACS (empfohlen)
