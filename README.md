@@ -18,7 +18,14 @@
 
 ![Dashboard mit MyggeWetter: Vorhersage, Regen und Mygge, Alltagshilfe](https://raw.githubusercontent.com/conuti-das/myggewetter-homeassistant/main/docs/images/dashboard.png)
 
-*Echte Daten für Köln vom 18.12.2026 am Nachmittag. Das Dashboard oben ist ein Beispiel aus Standard-Karten (Wettervorhersage und Kacheln), siehe [Beispiel-Dashboard](#beispiel-dashboard).*
+*Echte Daten für Köln vom 22.12.2026 am Morgen, Home Assistant im dunklen Design. Das Dashboard ist ein Beispiel aus Standard-Karten (Wettervorhersage und Kacheln), siehe [Beispiel-Dashboard](#beispiel-dashboard). Alle Entitäten folgen dem Design deines Home Assistant, hell wie dunkel:*
+
+<details>
+<summary>Dasselbe Dashboard im hellen Design</summary>
+
+![Dashboard mit MyggeWetter im hellen Design](https://raw.githubusercontent.com/conuti-das/myggewetter-homeassistant/main/docs/images/dashboard-hell.png)
+
+</details>
 
 *English: Home Assistant integration for [MyggeWetter](https://wetter.mygge.de) (DWD MOSMIX forecast, radar nowcast,
 official DWD warnings and everyday hints for places in Germany). No account or API key. Install via HACS custom
