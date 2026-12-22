@@ -9,6 +9,7 @@ DOMAIN: Final = "myggewetter"
 
 DEFAULT_BASE_URL: Final = "https://wetter.mygge.de"
 
+CONF_ADVANCED: Final = "advanced"
 CONF_BASE_URL: Final = "base_url"
 CONF_SEARCH: Final = "search"
 CONF_PLACE: Final = "place"

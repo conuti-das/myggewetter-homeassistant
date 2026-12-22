@@ -7,26 +7,36 @@
         "data": {
           "name": "Name",
           "search": "Ort suchen",
-          "location": "Standort",
-          "base_url": "API-Adresse"
+          "location": "Standort"
         },
         "data_description": {
           "name": "Optional. Sonst Ortsname bzw. Name deines Zuhauses.",
           "search": "Z. B. Köln oder Bad Tölz. Leer lassen, um die Karte zu nutzen.",
-          "base_url": "Nur für einen eigenen MyggeWetter-Server."
+          "location": "Der Punkt, für den die Vorhersage gilt. Zählt, wenn die Suche leer ist."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Erweitert",
+            "data": { "base_url": "API-Adresse" },
+            "data_description": { "base_url": "Nur für einen eigenen MyggeWetter-Server." }
+          }
         }
       },
       "place": {
         "title": "Ort auswählen",
         "data": {
           "place": "Ort"
+        },
+        "data_description": {
+          "place": "Manche Ortsnamen gibt es mehrfach. Das Bundesland in Klammern hilft beim Unterscheiden."
         }
       }
     },
     "error": {
       "cannot_connect": "Die MyggeWetter-API ist nicht erreichbar.",
       "out_of_area": "Für diesen Ort gibt es keine Vorhersage. MyggeWetter deckt Deutschland und Umgebung ab.",
-      "no_places": "Kein Ort gefunden."
+      "no_places": "Kein Ort gefunden.",
+      "unknown": "Unerwarteter Fehler. Einzelheiten stehen im Protokoll von Home Assistant."
     },
     "abort": {
       "already_configured": "Dieser Ort ist schon eingerichtet."
@@ -40,6 +50,10 @@
         "data": {
           "wake": "Aufstehen",
           "depart": "Abfahrt"
+        },
+        "data_description": {
+          "wake": "Wann du aufstehst. Der Streu-Wecker richtet sich danach. 5-Minuten-Schritte.",
+          "depart": "Wann du mit dem Auto losfährst. „Scheibe kratzen“ gilt für diese Zeit. 5-Minuten-Schritte."
         }
       }
     },
